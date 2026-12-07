@@ -272,7 +272,7 @@
       },
       yAxis: {
         type: 'category',
-        data: ['Antes\n(n=' + d.nAntes + ')', 'Depois\n(n=' + d.nDepois + ')'],
+        data: ['Antes', 'Depois'],
         axisLabel: { color: '#EDF7FF', fontSize: axisSize, fontWeight: 'bold' },
         axisLine: { lineStyle: { color: '#325D84' } }
       },
@@ -609,8 +609,7 @@
 
     if (subBase) {
       subBase.textContent =
-        'Base Pareada (4 Cursos Piloto: Eletrotécnica, Alimentos, Confeitaria Noite e Panificação) · Antes (n=' +
-        d.nAntes + ') vs. Depois (n=' + d.nDepois + ')';
+        'Base Pareada (4 Cursos Piloto: Eletrotécnica, Alimentos, Confeitaria Noite e Panificação) · Comparativo Antes vs. Depois (%) ';
     }
 
     currentOptions.c1 = makeLikertOption(d, false);
