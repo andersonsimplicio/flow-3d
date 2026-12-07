@@ -747,7 +747,7 @@
   var badgeEl = document.getElementById('data-source-badge');
 
   if (typeof Papa !== 'undefined') {
-    Papa.parse('../data/escola_integradora_dados_compilados.csv', {
+    Papa.parse('../data/escola_integradora_dados_compilados_final.csv', {
       download: true,
       header: true,
       skipEmptyLines: true,
