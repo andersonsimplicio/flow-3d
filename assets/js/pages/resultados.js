@@ -70,7 +70,7 @@
     }
   };
 
-  var HEATMAP_COURSES = ['Eletrotécnica\n(n=18)', 'Alimentos\n(n=14)', 'Confeitaria Noite\n(n=12)', 'Panificação\n(n=8)'];
+  var HEATMAP_COURSES = ['Eletrotécnica', 'Alimentos', 'Confeitaria Noite', 'Panificação'];
   var HEATMAP_GARGALOS = ['Comunicação /\nAlinhamento', 'Sem grandes\ndificuldades', 'Prazos /\nHorários', 'Clareza na\nOrdem Serviço', 'Falta de\nInsumos'];
   var HEATMAP_DATA = [
     [0, 0, 50], [1, 0, 44], [2, 0, 6],  [3, 0, 0],  [4, 0, 0],
