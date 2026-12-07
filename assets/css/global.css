@@ -1,0 +1,65 @@
+:root {
+  --bg: #07111f;
+  --bg2: #0c1d34;
+  --panel: #0f2239;
+  --panel2: #173556;
+  --line: #325d84;
+  --line2: #63dcff;
+  --text: #edf7ff;
+  --muted: #a9bfd4;
+  --good: #73f1bd;
+  --bad: #ff9e98;
+  --warning: #ffd35b;
+  --blue: #2fc0ff;
+  --orange: #ff8a1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(160deg, #050C17 0%, #07111F 42%, #0C1D34 100%);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.shockwave-ring {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 9999px;
+  border: 2px solid #63DCFF;
+  box-shadow: 0 0 28px rgba(99, 220, 255, 0.35), inset 0 0 18px rgba(255, 138, 28, 0.18);
+  pointer-events: none;
+  z-index: 15;
+  animation: shockwaveExpand 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+}
+
+@media (min-width: 2560px) {
+  html { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

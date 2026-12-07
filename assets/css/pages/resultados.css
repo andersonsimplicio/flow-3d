@@ -1,0 +1,82 @@
+@keyframes stageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spotlightIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stage-in {
+  animation: stageEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.spotlight-card-anim {
+  animation: spotlightIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bg-disc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0.08;
+}
+
+.bg-disc-rig {
+  width: clamp(540px, 85vh, 1100px);
+  height: clamp(540px, 85vh, 1100px);
+  transform: perspective(1200px) translate3d(0px, 180px, 140px) rotateX(-6.6deg) rotateY(0deg) scale(2.05);
+  transform-origin: center center;
+}
+
+.chart-box {
+  width: 100%;
+  height: clamp(168px, 20.5vh, 208px);
+}
+
+.chart-trigger-card {
+  cursor: pointer;
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.chart-trigger-card:hover,
+.chart-trigger-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #63DCFF;
+  box-shadow: 0 10px 26px rgba(2, 8, 18, 0.55);
+  outline: none;
+}
+
+/* Mantém proporção 16:10 contida dentro da altura da tela para preservar o enquadramento */
+.spotlight-chart-box {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 55vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-in,
+  .spotlight-card-anim,
+  .chart-trigger-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,77 @@
+.prezi-world {
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease-out;
+}
+
+.puzzle-wedge {
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.puzzle-wedge:hover,
+.puzzle-wedge:focus-visible {
+  filter: drop-shadow(0 0 22px rgba(99, 220, 255, 0.42));
+  outline: none;
+}
+
+.puzzle-wedge .wedge-fill {
+  transition: fill 200ms ease-out, stroke 200ms ease-out;
+}
+
+.puzzle-wedge:hover .wedge-fill,
+.puzzle-wedge:focus-visible .wedge-fill {
+  fill: #173556;
+  stroke: #63DCFF;
+}
+
+.wedge-label {
+  paint-order: stroke fill;
+  stroke: rgba(3, 10, 22, 0.78);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px rgba(2, 6, 13, 0.75));
+}
+
+.wedge-index {
+  paint-order: stroke fill;
+  stroke: rgba(3, 10, 22, 0.75);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.puzzle-wedge:hover .wedge-label,
+.puzzle-wedge:focus-visible .wedge-label {
+  fill: #FFFFFF;
+}
+
+.puzzle-wedge:hover .wedge-index,
+.puzzle-wedge:focus-visible .wedge-index {
+  fill: #FF9F38;
+}
+
+.puzzle-wedge:hover .wedge-pin,
+.puzzle-wedge:focus-visible .wedge-pin {
+  fill: #63DCFF;
+}
+
+@keyframes preziCardIn {
+  0% { opacity: 0; transform: translateY(26px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes preziSummaryIn {
+  0% { opacity: 0; transform: translateX(-28px) scale(0.97); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes hudOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-summary-in { animation: preziSummaryIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-card-in { animation: preziCardIn 540ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hud-orbit { animation: hudOrbitSpin 48s linear infinite; transform-box: fill-box; transform-origin: center; }

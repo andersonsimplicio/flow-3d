@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 · Colaboração — Escuderia Full Tech</title>
+
+
+
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/colaboracao.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between bg-dark-surface">
+    <!-- Aura radial -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 26% 24%, rgba(99, 220, 255, 0.14), transparent 54%), radial-gradient(circle at 80% 74%, rgba(255, 138, 28, 0.11), transparent 48%);"></div>
+
+    <!-- Fundo 3D WebGL, partículas e faíscas -->
+    <canvas id="three-bg-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+    <canvas id="bg-fx-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+    <canvas id="forge-fx-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-30 w-full h-full"></canvas>
+
+    <!-- Grade técnica pontilhada -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(#325D84 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <!-- Barra Superior -->
+    <header class="relative z-30 w-full px-gutter-xl py-gutter-md flex items-center justify-between border-b border-dark-outline-variant bg-dark-surface-container-low/90">
+      <div class="flex items-center gap-gutter-md">
+        <span role="status" class="inline-flex items-center justify-center px-gutter-sm h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums">SENAI</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-lg text-dark-on-surface">Escuderia Full Tech</span>
+          <span class="text-dark-outline-variant" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-dark-primary">02 · Colaboração</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden md:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span role="status" aria-label="Execução local" class="inline-block w-2 h-2 rounded-full bg-dark-tertiary"></span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Apresentação Local · Offline</span>
+        </div>
+
+        <a href="../index.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span>Voltar ao disco</span>
+        </a>
+
+        <button id="btn-fullscreen" type="button" aria-label="Alternar tela cheia" title="Tela cheia (F)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-gutter-xl py-gutter-lg">
+      <div class="w-full max-w-6xl 2xl:max-w-7xl flex flex-col gap-gutter-lg animate-stage-in">
+
+        <!-- Cabeçalho da Tela -->
+        <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center px-gutter-sm h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums">02</span>
+              <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Colaboração · Ciclo de Implementação Gradual</span>
+            </div>
+            <h1 class="font-display text-display-lg text-dark-on-surface text-balance">
+              Ciclo de Funcionamento da Planta Escola
+            </h1>
+          </div>
+
+          <!-- Atalhos rápidos das 5 etapas do ciclo -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Selecionar etapa do ciclo">
+            <button type="button" class="cycle-quick-btn px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">1. Ambientação</button>
+            <button type="button" class="cycle-quick-btn px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">2. Mapeamento</button>
+            <button type="button" class="cycle-quick-btn px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">3. Ordem de Serviço</button>
+            <button type="button" class="cycle-quick-btn px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">4. Execução</button>
+            <button type="button" class="cycle-quick-btn px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">5. Indicadores</button>
+          </div>
+        </section>
+
+        <!-- Grade Principal: Ciclo Animado (Esquerda) + Detalhe da Etapa & Placa dos 4 Indicadores (Direita) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Coluna Esquerda: Diagrama Circular Animado -->
+          <article class="lg:col-span-6 bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider">Diagrama Interativo · Clique nos blocos</span>
+              <span class="font-mono text-label-sm text-dark-on-surface-variant">Laboratórios &amp; Currículo Atual</span>
+            </div>
+
+            <div class="w-full flex items-center justify-center my-auto">
+              <svg viewBox="0 0 560 404" class="w-full max-w-[540px] h-auto select-none" role="img" aria-label="Ciclo de funcionamento da Escola Técnica Integradora com 5 etapas">
+                <defs>
+                  <radialGradient id="centerHubGrad" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#173556"></stop>
+                    <stop offset="100%" stop-color="#09182B"></stop>
+                  </radialGradient>
+                </defs>
+
+                <!-- Anel tracejado animado conectando o ciclo -->
+                <circle cx="280" cy="204" r="142" fill="none" stroke="#63DCFF" stroke-opacity="0.45" stroke-width="2" class="cycle-track-anim"></circle>
+
+                <!-- Círculo central: ESCOLA TÉCNICA INTEGRADORA -->
+                <circle cx="280" cy="204" r="76" fill="url(#centerHubGrad)" stroke="#63DCFF" stroke-width="2"></circle>
+                <text x="280" y="191" text-anchor="middle" fill="#63DCFF" font-family="sans-serif" font-size="13" font-weight="800" letter-spacing="0.06em">ESCOLA</text>
+                <text x="280" y="209" text-anchor="middle" fill="#EDF7FF" font-family="sans-serif" font-size="13" font-weight="800" letter-spacing="0.06em">TÉCNICA</text>
+                <text x="280" y="227" text-anchor="middle" fill="#FF9F38" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="0.05em">INTEGRADORA</text>
+
+                <!-- 5 blocos interativos renderizados via JS -->
+                <g id="cycle-nodes-layer"></g>
+              </svg>
+            </div>
+
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Implementação gradual aproveitando os laboratórios, o conhecimento dos instrutores e as atividades curriculares já existentes.
+            </p>
+          </article>
+
+          <!-- Coluna Direita: Foco da Etapa Selecionada + Placa com os 4 Indicadores -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-md">
+
+            <!-- Foco dinâmico da etapa -->
+            <article class="bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span id="cycle-active-tag" class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Etapa 01 · Início Gradual</span>
+                <span class="font-mono text-label-sm text-dark-on-surface-variant">Teclas 1–5</span>
+              </div>
+              <h2 id="cycle-active-title" class="font-headline text-headline-md text-dark-on-surface">1 · Ambientação profissional</h2>
+              <p id="cycle-active-summary" class="font-body text-body-md text-dark-on-surface text-pretty"></p>
+              <p id="cycle-active-detail" class="font-body text-body-md text-dark-on-surface-variant text-pretty"></p>
+            </article>
+
+            <!-- Placa com os Quatro Indicadores -->
+            <section aria-label="Placa de Indicadores de Acompanhamento" class="bg-dark-surface-container/95 border-2 border-dark-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-dark-outline-variant pb-2">
+                <div>
+                  <span class="font-label text-label-sm text-dark-tertiary uppercase tracking-wider block">Placa de Monitoramento</span>
+                  <h2 class="font-headline text-title-lg text-dark-on-surface">Quatro Indicadores do Projeto</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-dark-primary-container border border-dark-outline-variant font-mono text-label-sm text-dark-primary">4 Indicadores</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="indicator-card bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+                  <span class="font-mono text-label-sm text-dark-secondary uppercase">Indicador 01</span>
+                  <h3 class="font-headline text-title-lg text-dark-on-surface">Participação</h3>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant">Engajamento ativo das turmas nas demandas integradas entre cursos.</p>
+                </div>
+
+                <div class="indicator-card bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+                  <span class="font-mono text-label-sm text-dark-primary uppercase">Indicador 02</span>
+                  <h3 class="font-headline text-title-lg text-dark-on-surface">Satisfação</h3>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant">Avaliação de alunos e instrutores sobre a dinâmica colaborativa.</p>
+                </div>
+
+                <div class="indicator-card bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+                  <span class="font-mono text-label-sm text-dark-tertiary uppercase">Indicador 03</span>
+                  <h3 class="font-headline text-title-lg text-dark-on-surface">Percepção Profissional</h3>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant">Compreensão prática da interdependência entre áreas técnicas.</p>
+                </div>
+
+                <div class="indicator-card bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+                  <span class="font-mono text-label-sm text-dark-secondary uppercase">Indicador 04</span>
+                  <h3 class="font-headline text-title-lg text-dark-on-surface">Permanência Escolar</h3>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant">Retenção e continuidade dos alunos ao longo dos ciclos do curso.</p>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </section>
+          <!-- Disco ampliado ao fundo com a logo da escuderia -->
+          <div id="bg-disc-layer" class="bg-disc-backdrop" aria-hidden="true">
+            <div class="bg-disc-rig relative flex items-center justify-center">
+              <svg id="bg-disc-svg" viewBox="0 0 640 640" class="w-full h-full overflow-visible select-none">
+                <defs>
+                  <linearGradient id="bg-disc-bevel" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#2A5885"></stop>
+                    <stop offset="50%" stop-color="#0E223A"></stop>
+                    <stop offset="100%" stop-color="#050C17"></stop>
+                  </linearGradient>
+                  <linearGradient id="bg-wedge-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#1A3C63"></stop>
+                    <stop offset="55%" stop-color="#0F233B"></stop>
+                    <stop offset="100%" stop-color="#081526"></stop>
+                  </linearGradient>
+                  <radialGradient id="bg-hub-grad" cx="35%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#183A5E"></stop>
+                    <stop offset="70%" stop-color="#0B1C33"></stop>
+                    <stop offset="100%" stop-color="#050D1A"></stop>
+                  </radialGradient>
+                </defs>
+                <circle cx="320" cy="320" r="316" fill="none" stroke="#63DCFF" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="14 10 3 10"></circle>
+                <circle cx="320" cy="320" r="300" fill="url(#bg-disc-bevel)" stroke="#487BA8" stroke-width="2"></circle>
+                <g id="bg-wedges-layer"></g>
+                <circle cx="320" cy="320" r="120" fill="url(#bg-hub-grad)" stroke="#63DCFF" stroke-width="3"></circle>
+              </svg>
+
+              <div class="absolute w-[33.5%] h-[33.5%] rounded-full bg-dark-surface-container-low flex items-center justify-center p-4">
+                <img src="../assets/img/logo.png" alt="" class="w-full h-full object-contain">
+              </div>
+            </div>
+          </div>
+            </div>
+          </main>
+
+    <!-- Barra Inferior -->
+    <footer class="relative z-30 w-full px-gutter-xl py-gutter-md flex items-center justify-between border-t border-dark-outline-variant bg-dark-surface-container-low/90">
+      <span class="font-label text-label-sm text-dark-on-surface-variant">02 · Colaboração — Escola Técnica Integradora</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant">Teclas 1–5 para etapas do ciclo · Esc para voltar ao disco</span>
+    </footer>
+  </div>
+
+  <script src="../assets/js/libs/tailwindcss.js"></script>
+  <script src="../assets/js/libs/tailwind-config.js"></script>
+  <script src="../assets/js/libs/three.min.js"></script>
+
+  <script src="../assets/js/global.js"></script>
+  <script src="../assets/js/pages/colaboracao.js"></script>
+</body>
+</html>

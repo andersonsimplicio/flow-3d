@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escuderia Full Tech — Apresentação Interativa</title>
+
+  <script src="assets/js/libs/tailwindcss.js"></script>
+  <script src="assets/js/libs/tailwind-config.js"></script>
+  <script src="assets/js/libs/three.min.js"></script>
+
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/pages/prezi-hub.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div id="presentation-root" class="min-h-screen w-full flex flex-col justify-between relative overflow-hidden bg-dark-surface">
+
+    <div id="bg-aura" aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-camera-zoom ease-camera-zoom" style="background: radial-gradient(circle at 50% 22%, rgba(47, 192, 255, 0.16), transparent 52%);"></div>
+    <canvas id="three-bg-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+    <!--<canvas id="bg-fx-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+    <canvas id="forge-fx-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-30 w-full h-full"></canvas>-->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(#325D84 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <!-- Barra Superior -->
+    <header class="relative z-30 w-full px-gutter-xl py-gutter-md flex items-center justify-between border-b border-dark-outline-variant bg-dark-surface-container-low/90">
+      <div class="flex items-center gap-gutter-md">
+        <span role="status" class="inline-flex items-center justify-center px-gutter-sm h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums">SENAI</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-lg text-dark-on-surface">Escuderia Full Tech</span>
+          <span class="text-dark-outline-variant" aria-hidden="true">/</span>
+          <span id="breadcrumb-current" class="font-label text-label-lg text-dark-primary">Disco Central</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden md:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span role="status" aria-label="Execução local" class="inline-block w-2 h-2 rounded-full bg-dark-tertiary"></span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Apresentação Local · Offline</span>
+        </div>
+
+        <button id="btn-reset-hub" type="button" class="hidden items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span>Voltar ao disco</span>
+        </button>
+
+        <button id="btn-fullscreen" type="button" aria-label="Alternar tela cheia" title="Tela cheia (F)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Palco Prezi -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-gutter-lg py-gutter-md">
+      <div id="prezi-world" class="prezi-world relative flex items-center justify-center transition-transform duration-camera-zoom ease-camera-zoom">
+        <div id="disc-3d-rig" class="relative flex items-center justify-center" style="width: clamp(440px, min(72vh, 72vw), 980px); height: clamp(440px, min(72vh, 72vw), 980px); transform-style: preserve-3d; transition: transform 180ms ease-out;">
+          <svg id="puzzle-disc-svg" viewBox="0 0 640 640" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" class="w-full h-full overflow-visible select-none" role="img" aria-label="Disco de navegação Escuderia Full Tech">
+            <defs>
+              <filter id="disc-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#02060D" flood-opacity="0.85"></feDropShadow>
+              </filter>
+              <linearGradient id="disc-bevel-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#2A5885"></stop>
+                <stop offset="45%" stop-color="#0E223A"></stop>
+                <stop offset="100%" stop-color="#050C17"></stop>
+              </linearGradient>
+              <linearGradient id="wedge-3d-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#1A3C63"></stop>
+                <stop offset="50%" stop-color="#0F233B"></stop>
+                <stop offset="100%" stop-color="#081526"></stop>
+              </linearGradient>
+              <linearGradient id="hub-bevel-grad" x1="20%" y1="10%" x2="80%" y2="90%">
+                <stop offset="0%" stop-color="#63DCFF"></stop>
+                <stop offset="50%" stop-color="#1E4A75"></stop>
+                <stop offset="100%" stop-color="#0A192E"></stop>
+              </linearGradient>
+              <radialGradient id="hub-glass-grad" cx="35%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#183A5E"></stop>
+                <stop offset="65%" stop-color="#0B1C33"></stop>
+                <stop offset="100%" stop-color="#050D1A"></stop>
+              </radialGradient>
+            </defs>
+            <circle cx="320" cy="320" r="316" fill="none" stroke="#63DCFF" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="14 10 3 10" class="hud-orbit"></circle>
+            <circle cx="320" cy="336" r="300" fill="#030811" filter="url(#disc-shadow)"></circle>
+            <circle cx="320" cy="328" r="300" fill="#09182B" stroke="#1E426B" stroke-width="1.5"></circle>
+            <circle cx="320" cy="320" r="300" fill="url(#disc-bevel-grad)" stroke="#487BA8" stroke-width="2"></circle>
+            <g id="wedges-layer"></g>
+            <circle cx="320" cy="326" r="121" fill="#030811" fill-opacity="0.75"></circle>
+            <circle cx="320" cy="320" r="120" fill="url(#hub-glass-grad)" stroke="url(#hub-bevel-grad)" stroke-width="4"></circle>
+            <circle cx="320" cy="320" r="110" fill="none" stroke="#63DCFF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"></circle>
+          </svg>
+
+          <button id="center-logo-btn" type="button" aria-label="Escuderia Full Tech — Visão Geral" style="transform: translateZ(34px); box-shadow: 0 18px 36px rgba(2, 8, 18, 0.72), inset 0 1px 2px rgba(255, 255, 255, 0.22);" class="absolute w-[33.5%] h-[33.5%] rounded-full bg-dark-surface-container-low flex items-center justify-center p-gutter-md transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+            <img src="assets/img/logo.png" alt="Logo Escuderia Full Tech" class="w-full h-full object-contain drop-shadow-lg">
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Tela Interna (para pilares ainda sem página própria) -->
+      <section id="detail-stage" aria-live="polite" class="detail-panel hidden absolute inset-0 z-20 flex items-center justify-center px-gutter-xl py-gutter-lg bg-dark-surface/92 transition-opacity duration-surface-enter ease-surface-enter">
+        <div class="w-full max-w-5xl 2xl:max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div id="detail-summary" class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="detail-index" class="inline-flex items-center justify-center px-gutter-sm h-7 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm tabular-nums">01</span>
+              <span id="detail-tag" class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Pilar Estratégico</span>
+            </div>
+            <h1 id="detail-title" class="font-display text-display-lg text-dark-on-surface text-balance">Resultado</h1>
+            <p id="detail-lead" class="font-body text-body-lg text-dark-on-surface-variant text-pretty"></p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+              <button id="detail-back-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7-7l-7 7 7 7"/></svg>
+                <span>Voltar ao disco</span>
+              </button>
+            </div>
+          </div>
+          <div id="detail-cards" class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barra Inferior -->
+    <footer class="relative z-30 w-full px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md border-t border-dark-outline-variant bg-dark-surface-container-low/90">
+      <nav id="dock-nav" aria-label="Atalhos dos pilares" class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-pillar-nav="planejamento" class="pillar-pill px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change">1. Planejamento</button>
+        <button type="button" data-pillar-nav="colaboracao" class="pillar-pill px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change">2. Colaboração</button>
+        <button type="button" data-pillar-nav="integracao" class="pillar-pill px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change">3. Integração</button>
+        <button type="button" data-pillar-nav="inovacao" class="pillar-pill px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change">4. Inovação</button>
+        <button type="button" data-pillar-nav="resultado" class="pillar-pill px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change">5. Resultados</button>
+      </nav>
+      <div class="flex items-center gap-gutter-md text-dark-on-surface-variant font-label text-label-sm">
+        <span id="footer-hint">Clique em um setor do disco · Teclas 1–5</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/global.js"></script>
+  <script src="assets/js/pages/prezi-hub.js"></script>
+</body>
+</html>

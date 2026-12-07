@@ -1,0 +1,60 @@
+@keyframes stageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stage-in {
+  animation: stageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-stagger {
+  animation: stageEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Camada do disco ampliado no fundo da página de destino */
+.bg-disc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0.15;
+  filter: blur(1.5px) saturate(0.9);
+}
+
+.bg-disc-rig {
+  width: clamp(540px, 85vh, 1100px);
+  height: clamp(540px, 85vh, 1100px);
+  transform: perspective(1200px) translate3d(210px, 68px, 140px) rotateX(2deg) rotateY(-6.3deg) scale(2.15);
+  transform-origin: center center;
+}
+
+.bg-disc-wedge-label {
+  paint-order: stroke fill;
+  stroke: rgba(3, 10, 22, 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.bg-disc-wedge-index {
+  paint-order: stroke fill;
+  stroke: rgba(3, 10, 22, 0.85);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-in,
+  .animate-card-stagger {
+    animation: none !important;
+  }
+}

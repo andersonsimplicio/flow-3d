@@ -1,0 +1,122 @@
+@keyframes stageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cycleDashSpin {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes nodePulseRing {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.animate-stage-in {
+  animation: stageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cycle-track-anim {
+  stroke-dasharray: 10 8;
+  animation: cycleDashSpin 14s linear infinite;
+}
+
+.cycle-node-group {
+  cursor: pointer;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cycle-node-group:hover,
+.cycle-node-group:focus-visible {
+  filter: drop-shadow(0 0 16px rgba(99, 220, 255, 0.45));
+  outline: none;
+}
+
+.cycle-node-group.is-active .cycle-node-box {
+  fill: #173556;
+  stroke: #FF8A1C;
+  stroke-width: 2.5;
+}
+
+.cycle-node-group.is-active .cycle-node-num {
+  fill: #FF8A1C;
+}
+
+.indicator-card {
+  transition: transform 180ms ease-out, border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.indicator-card:hover {
+  transform: translateY(-2px);
+  border-color: #63DCFF;
+  background-color: #173556;
+}
+
+/* Camada do disco ampliado ao fundo com a logo da escuderia (foco em Colaboração) */
+.bg-disc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0.09;
+  /*filter: blur(7px) saturate(0.55) contrast(0.85);*/
+}
+
+.bg-disc-rig {
+  width: clamp(540px, 85vh, 1100px);
+  height: clamp(540px, 85vh, 1100px);
+  transform: perspective(1200px) translate3d(-210px, 68px, 140px) rotateX(2deg) rotateY(6.3deg) scale(2.15);
+  transform-origin: center center;
+}
+
+.bg-disc-wedge-label {
+  paint-order: stroke fill;
+  stroke: rgba(3, 10, 22, 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.bg-disc-wedge-index {
+  paint-order: stroke fill;
+  stroke: rgba(3, 10, 22, 0.85);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-in,
+  .cycle-track-anim,
+  .cycle-node-group,
+  .indicator-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}

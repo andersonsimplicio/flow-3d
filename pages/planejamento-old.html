@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · Planejamento — Escuderia Full Tech</title>
+
+  <script src="../assets/js/libs/tailwindcss.js"></script>
+  <script src="../assets/js/libs/tailwind-config.js"></script>
+  <script src="../assets/js/libs/three.min.js"></script>
+  <script src="../assets/js/libs/konva.min.js"></script>
+
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/planejamento.css">
+  <link rel="stylesheet" href="../assets/css/pages/planejamento.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between bg-dark-surface">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 24% 24%, rgba(99, 220, 255, 0.14), transparent 54%), radial-gradient(circle at 82% 76%, rgba(255, 138, 28, 0.10), transparent 48%);"></div>
+    <canvas id="three-bg-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+    <canvas id="bg-fx-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+    <canvas id="forge-fx-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-30 w-full h-full"></canvas>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(#325D84 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <!-- Barra Superior -->
+    <header class="relative z-30 w-full px-gutter-xl py-gutter-md flex items-center justify-between border-b border-dark-outline-variant bg-dark-surface-container-low/90">
+      <div class="flex items-center gap-gutter-md">
+        <span role="status" class="inline-flex items-center justify-center px-gutter-sm h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums">SENAI</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-lg text-dark-on-surface">Escuderia Full Tech</span>
+          <span class="text-dark-outline-variant" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-dark-primary">01 · Planejamento</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden md:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span role="status" aria-label="Execução local" class="inline-block w-2 h-2 rounded-full bg-dark-tertiary"></span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Apresentação Local · Offline</span>
+        </div>
+
+        <a href="../index.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span>Voltar ao disco</span>
+        </a>
+
+        <button id="btn-fullscreen" type="button" aria-label="Alternar tela cheia" title="Tela cheia (F)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-gutter-xl py-gutter-lg">
+      <div class="w-full max-w-6xl 2xl:max-w-7xl flex flex-col gap-gutter-lg animate-stage-in">
+
+        <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center px-gutter-sm h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums">01</span>
+              <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Planejamento · Escola Técnica Integradora</span>
+            </div>
+            <h1 id="step-heading" class="font-display text-display-lg text-dark-on-surface text-balance">Plano Piloto</h1>
+          </div>
+
+          <nav aria-label="Etapas do Planejamento" class="flex flex-wrap items-center gap-gutter-xs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-step="1" class="step-tab px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">1 · Plano Piloto</button>
+            <button type="button" role="tab" aria-selected="false" data-step="2" class="step-tab px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-dark-outline">2 · Eletrotécnica</button>
+            <button type="button" role="tab" aria-selected="false" data-step="3" class="step-tab px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-dark-outline">3 · CAD: Layout Equipamentos</button>
+          </nav>
+        </section>
+
+        <!-- ETAPA 1 -->
+        <section id="step-1" class="step-panel flex flex-col gap-gutter-lg animate-stage-in">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <article class="lg:col-span-5 bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <svg class="w-8 h-8 text-dark-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8.5V3"/></svg>
+                  <span class="font-label text-label-sm text-dark-tertiary uppercase tracking-wider">Área Demandante</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-dark-on-surface">Técnico em Alimentos</h2>
+                <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Trouxe a demanda operacional real do laboratório de produção, mapeando as máquinas e a rotina prática da linha.</p>
+              </div>
+              <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-md">
+                <span class="font-label text-label-sm text-dark-tertiary uppercase tracking-wider block">Aprendizado na prática</span>
+                <span class="font-body text-body-md text-dark-on-surface">Visão sistêmica de que uma linha de produção depende de outras áreas técnicas.</span>
+              </div>
+            </article>
+
+            <div class="lg:col-span-2 flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm">
+              <div class="w-12 h-12 rounded-full bg-dark-primary-container border border-dark-outline flex items-center justify-center">
+                <svg class="w-6 h-6 text-dark-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+              </div>
+              <span class="font-label text-label-sm text-dark-primary text-center uppercase tracking-wider">Integração Real</span>
+            </div>
+
+            <article class="lg:col-span-5 bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <svg class="w-8 h-8 text-dark-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Área Solucionadora</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-dark-on-surface">Técnico em Eletrotécnica</h2>
+                <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Atuou como equipe de engenharia no ambiente real para diagnosticar cargas e estruturar o projeto elétrico completo.</p>
+              </div>
+              <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-md">
+                <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider block">Aprendizado na prática</span>
+                <span class="font-body text-body-md text-dark-on-surface">Desenvolvimento de solução projetada sob medida para usuários reais.</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider">01 · Imersão na Linha</span>
+              <span class="font-body text-body-md text-dark-on-surface">Reconhecimento direto do ambiente técnico do Laboratório de Alimentos.</span>
+            </div>
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider">02 · Mapeamento de Máquinas</span>
+              <span class="font-body text-body-md text-dark-on-surface">Identificação dos 15 tipos de equipamentos e suas necessidades operacionais.</span>
+            </div>
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs h-full">
+              <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">03 · Requisitos Técnicos</span>
+              <span class="font-body text-body-md text-dark-on-surface">Definição conjunta dos parâmetros elétricos e de segurança da solução.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ETAPA 2 -->
+        <section id="step-2" class="step-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch animate-stage-in">
+          <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-md">
+            <article class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center justify-between">
+                <svg class="w-7 h-7 text-dark-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider">Etapa 2.1</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Levantamento Técnico</h2>
+              <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Diagnóstico detalhado da infraestrutura elétrica existente, pontos de alimentação, tensões nominais e condições de segurança para os equipamentos de Alimentos.</p>
+            </article>
+
+            <article class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center justify-between">
+                <svg class="w-7 h-7 text-dark-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Etapa 2.2</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Quadro de Carga</h2>
+              <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Dimensionamento preciso de circuitos, disjuntores, balanceamento de fases e proteção diferencial para operação simultânea e segura das máquinas.</p>
+            </article>
+          </div>
+
+          <div class="lg:col-span-7 bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider">Documentação Técnica · Eletrotécnica</span>
+              <span class="font-label text-label-sm text-dark-secondary">Diagrama &amp; Quadro de Cargas</span>
+            </div>
+            <div class="w-full overflow-hidden rounded-md border border-dark-outline-variant bg-dark-surface">
+              <img src="../assets/img/diagrama-eletrotecnica.png" alt="Diagrama Unifilar e Quadro de Cargas" class="w-full h-auto object-contain">
+            </div>
+          </div>
+        </section>
+
+        <!-- ETAPA 3 -->
+        <!-- STEP 3: CAD Layout dos Equipamentos (Konva.js) -->
+<section id="step-3" class="step-panel hidden flex-col gap-gutter-md animate-stage-in">
+  <div class="w-full bg-dark-surface-container-lowest border-2 border-dark-primary rounded-md overflow-hidden text-dark-on-surface">
+
+    <!-- Barra Superior de Controle CAD -->
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-dark-primary-container text-dark-on-primary-container border-b border-dark-outline-variant">
+      <div class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-dark-secondary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6"/>
+        </svg>
+        <div>
+          <span class="font-headline text-label-lg tracking-wide uppercase">Planta CAD Interativa · Konva.js</span>
+          <span class="ml-2 font-mono text-label-sm text-dark-on-surface-variant">Escala A3 · Arraste para mover · Scroll para zoom</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggle-grid" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-mono text-label-sm transition-colors hover:border-dark-outline">
+          <span>Grade A3</span>
+        </button>
+        <button id="toggle-labels" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-mono text-label-sm transition-colors hover:border-dark-outline">
+          <span>Rótulos</span>
+        </button>
+
+        <div class="h-5 w-px bg-dark-outline-variant mx-1"></div>
+
+        <button id="btn-zoom-out" type="button" title="Reduzir zoom" class="inline-flex items-center justify-center w-7 h-7 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:border-dark-outline transition-colors font-mono font-bold">-</button>
+        <span id="zoom-readout" class="font-mono text-label-sm text-dark-primary min-w-[46px] text-center tabular-nums">100%</span>
+        <button id="btn-zoom-in" type="button" title="Aumentar zoom" class="inline-flex items-center justify-center w-7 h-7 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:border-dark-outline transition-colors font-mono font-bold">+</button>
+        <button id="btn-zoom-reset" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-dark-secondary text-dark-on-secondary font-label text-label-sm font-semibold hover:opacity-90 transition-opacity">
+          <span>Ajustar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Régua Superior A3 (1..6) -->
+    <div class="grid grid-cols-[24px_repeat(6,1fr)_24px] border-b border-dark-outline-variant bg-dark-surface-container-low font-mono text-label-sm text-dark-on-surface-variant text-center select-none">
+      <div class="border-r border-dark-outline-variant py-0.5"></div>
+      <div class="border-r border-dark-outline-variant py-0.5">1</div>
+      <div class="border-r border-dark-outline-variant py-0.5">2</div>
+      <div class="border-r border-dark-outline-variant py-0.5">3</div>
+      <div class="border-r border-dark-outline-variant py-0.5">4</div>
+      <div class="border-r border-dark-outline-variant py-0.5">5</div>
+      <div class="border-r border-dark-outline-variant py-0.5">6</div>
+      <div class="py-0.5"></div>
+    </div>
+
+    <!-- Corpo Principal: Régua Esquerda + Canvas Konva + Legenda + Régua Direita -->
+    <div class="grid grid-cols-[24px_1fr_24px]">
+      <div class="grid grid-rows-4 border-r border-dark-outline-variant bg-dark-surface-container-low font-mono text-label-sm text-dark-on-surface-variant select-none">
+        <div class="flex items-center justify-center border-b border-dark-outline-variant">A</div>
+        <div class="flex items-center justify-center border-b border-dark-outline-variant">B</div>
+        <div class="flex items-center justify-center border-b border-dark-outline-variant">C</div>
+        <div class="flex items-center justify-center">D</div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1.22fr_1fr] bg-dark-surface-container-lowest">
+        <!-- Coluna Esquerda: Canvas Konva.js -->
+        <div class="relative border-b lg:border-b-0 lg:border-r border-dark-outline-variant bg-dark-surface-container-lowest">
+          <div id="cad-stage-wrap" class="w-full h-[540px] relative overflow-hidden cursor-grab active:cursor-grabbing"></div>
+
+          <!-- Inspetor Flutuante -->
+          <div id="inspector-badge" class="hidden absolute left-3 bottom-3 right-3 bg-dark-surface-container-high text-dark-on-surface px-3.5 py-2.5 rounded-md border border-dark-secondary items-center justify-between gap-3 pointer-events-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="insp-num" class="inline-flex items-center justify-center w-7 h-7 rounded bg-dark-secondary text-dark-on-secondary font-mono text-label-lg font-bold shrink-0">01</span>
+              <div class="min-w-0">
+                <p id="insp-title" class="font-headline text-label-lg truncate"></p>
+                <p id="insp-meta" class="font-mono text-label-sm text-dark-on-surface-variant"></p>
+              </div>
+            </div>
+            <span id="insp-zone" class="font-mono text-label-sm px-2 py-0.5 rounded bg-dark-primary-container text-dark-primary shrink-0"></span>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Tabela LEGENDA -->
+        <div class="p-4 flex flex-col justify-between bg-dark-surface-container-lowest">
+          <div>
+            <div class="border border-dark-outline-variant">
+              <div class="bg-dark-surface-container-high border-b border-dark-outline-variant py-1.5 text-center font-headline text-title-lg tracking-wide text-dark-primary">
+                LEGENDA
+              </div>
+              <div class="overflow-x-auto max-h-[450px] overflow-y-auto">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="bg-dark-surface-container-low border-b border-dark-outline-variant font-mono text-label-sm text-dark-on-surface">
+                      <th class="px-2 py-1.5 border-r border-dark-outline-variant text-center w-[76px]">NUM.</th>
+                      <th class="px-2 py-1.5 border-r border-dark-outline-variant text-center w-[72px]">QTD.</th>
+                      <th class="px-2.5 py-1.5">DESCRIÇÃO</th>
+                    </tr>
+                  </thead>
+                  <tbody id="legend-tbody" class="font-body text-label-sm text-dark-on-surface"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="text-dark-on-surface-variant font-body text-label-sm">
+              Passe o mouse ou clique na planta ou na legenda para destacar.
+            </span>
+            <button id="btn-clear-selection" type="button" class="hidden font-mono text-label-sm text-dark-primary underline shrink-0">Limpar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-rows-4 border-l border-dark-outline-variant bg-dark-surface-container-low font-mono text-label-sm text-dark-on-surface-variant select-none">
+        <div class="flex items-center justify-center border-b border-dark-outline-variant">A</div>
+        <div class="flex items-center justify-center border-b border-dark-outline-variant">B</div>
+        <div class="flex items-center justify-center border-b border-dark-outline-variant">C</div>
+        <div class="flex items-center justify-center">D</div>
+      </div>
+    </div>
+
+    <!-- Carimbo Técnico Inferior -->
+    <div class="grid grid-cols-1 md:grid-cols-[100px_1.15fr_1fr_0.9fr] border-t-2 border-dark-outline-variant bg-dark-surface-container-low">
+      <div class="flex items-center justify-center p-2 border-b md:border-b-0 md:border-r border-dark-outline-variant bg-dark-surface-container">
+        <img src="../assets/img/logo.png" alt="Logo Escuderia Full Tech" class="w-16 h-16 object-contain">
+      </div>
+      <div class="flex flex-col justify-center px-4 py-2 border-b md:border-b-0 md:border-r border-dark-outline-variant">
+        <p class="font-headline text-title-lg text-dark-on-surface leading-tight">Layout dos Equipamentos</p>
+        <p class="font-label text-label-sm text-dark-primary leading-tight">Laboratório de Alimentos</p>
+        <p class="mt-0.5 font-mono text-label-sm text-dark-on-surface-variant">Formato A3 (420 × 297) · Konva.js</p>
+      </div>
+      <div class="grid grid-rows-3 border-b md:border-b-0 md:border-r border-dark-outline-variant font-mono text-label-sm">
+        <div class="px-3 py-1 border-b border-dark-outline-variant"><strong class="text-dark-on-surface">Turma:</strong> Técnico em Edificações</div>
+        <div class="grid grid-cols-3 border-b border-dark-outline-variant">
+          <div class="px-2 py-1 border-r border-dark-outline-variant">Barbacena</div>
+          <div class="px-2 py-1 border-r border-dark-outline-variant tabular-nums">05/06/2026</div>
+          <div class="px-2 py-1">A3</div>
+        </div>
+        <div class="px-3 py-1 truncate"><strong class="text-dark-on-surface">Projeto:</strong> Lab. Alimentos</div>
+      </div>
+      <div class="flex flex-col justify-between p-2 font-mono text-label-sm text-dark-on-surface-variant">
+        <div class="text-center font-headline text-title-lg font-extrabold text-dark-primary">SENAI</div>
+        <div class="flex justify-between border-t border-dark-outline-variant pt-1">
+          <span>Brasil</span>
+          <span class="tabular-nums">Pag: 01/01</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+      </div>
+    </main>
+
+    <!-- Barra Inferior -->
+    <footer class="relative z-30 w-full px-gutter-xl py-gutter-md flex items-center justify-between border-t border-dark-outline-variant bg-dark-surface-container-low/90">
+      <span class="font-label text-label-sm text-dark-on-surface-variant">Pilar 01 · Planejamento — Entrega 05 (Alimentos &amp; Eletrotécnica)</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant">Teclas 1–3 para etapas · Esc para voltar ao disco</span>
+    </footer>
+  </div>
+
+  <script src="../assets/js/global.js"></script>
+  <script src="../assets/js/pages/planejamento.js"></script>
+</body>
+</html>
