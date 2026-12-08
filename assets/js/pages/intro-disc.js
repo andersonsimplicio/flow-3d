@@ -1,7 +1,6 @@
 (function () {
   var STORAGE_KEY = 'escuderia_intro_played';
 
-  // Se já foi exibida nesta sessão do navegador, não mostra novamente
   try {
     if (sessionStorage.getItem(STORAGE_KEY) === '1') {
       return;
@@ -15,8 +14,11 @@
       centerAngle: -90,
       accent: '#2DD4BF',
       tx: 0,
-      ty: -155,
-      rot: -8,
+      ty: -135,
+      tz: 42,
+      rx: 18,
+      ry: 0,
+      rot: -5,
       delay: '0s'
     },
     {
@@ -24,40 +26,52 @@
       title: 'PLANEJAMENTO',
       centerAngle: -18,
       accent: '#F59E0B',
-      tx: 150,
-      ty: -52,
-      rot: 10,
-      delay: '0.25s'
+      tx: 132,
+      ty: -44,
+      tz: 34,
+      rx: 8,
+      ry: -18,
+      rot: 6,
+      delay: '0.2s'
     },
     {
       index: '03',
       title: 'INOVAÇÃO',
       centerAngle: 54,
       accent: '#EF4444',
-      tx: 98,
-      ty: 132,
-      rot: -9,
-      delay: '0.5s'
+      tx: 84,
+      ty: 115,
+      tz: 28,
+      rx: -14,
+      ry: -12,
+      rot: -6,
+      delay: '0.4s'
     },
     {
       index: '04',
       title: 'COLABORAÇÃO',
       centerAngle: 126,
       accent: '#3B82F6',
-      tx: -98,
-      ty: 132,
-      rot: 9,
-      delay: '0.35s'
+      tx: -84,
+      ty: 115,
+      tz: 28,
+      rx: -14,
+      ry: 12,
+      rot: 6,
+      delay: '0.3s'
     },
     {
       index: '05',
       title: 'RESULTADOS',
       centerAngle: 198,
       accent: '#63DCFF',
-      tx: -150,
-      ty: -52,
-      rot: -10,
-      delay: '0.15s'
+      tx: -132,
+      ty: -44,
+      tz: 34,
+      rx: 8,
+      ry: 18,
+      rot: -6,
+      delay: '0.1s'
     }
   ];
 
@@ -67,6 +81,22 @@
       x: cx + r * Math.cos(rad),
       y: cy + r * Math.sin(rad)
     };
+  }
+
+  function buildWedgePath(cx, cy, rIn, rOut, a1, a2) {
+    var p1 = polarToCartesian(cx, cy, rIn, a1);
+    var p2 = polarToCartesian(cx, cy, rIn, a2);
+    var p3 = polarToCartesian(cx, cy, rOut, a1);
+    var p4 = polarToCartesian(cx, cy, rOut, a2);
+
+    return [
+      'M', p1.x.toFixed(2), p1.y.toFixed(2),
+      'L', p3.x.toFixed(2), p3.y.toFixed(2),
+      'A', rOut, rOut, 0, 0, 1, p4.x.toFixed(2), p4.y.toFixed(2),
+      'L', p2.x.toFixed(2), p2.y.toFixed(2),
+      'A', rIn, rIn, 0, 0, 0, p1.x.toFixed(2), p1.y.toFixed(2),
+      'Z'
+    ].join(' ');
   }
 
   function buildIntroOverlay() {
@@ -85,7 +115,31 @@
     svg.setAttribute('viewBox', '0 0 640 640');
     svg.setAttribute('class', 'intro-svg');
 
-    // Onda de choque no clique
+    // Gradiente de iluminação para dar relevo à superfície da fatia
+    var defs = document.createElementNS(NS, 'defs');
+    var bevelGrad = document.createElementNS(NS, 'linearGradient');
+    bevelGrad.setAttribute('id', 'wedge3dSurface');
+    bevelGrad.setAttribute('x1', '0%');
+    bevelGrad.setAttribute('y1', '0%');
+    bevelGrad.setAttribute('x2', '100%');
+    bevelGrad.setAttribute('y2', '100%');
+
+    var stop1 = document.createElementNS(NS, 'stop');
+    stop1.setAttribute('offset', '0%');
+    stop1.setAttribute('stop-color', '#183A61');
+    var stop2 = document.createElementNS(NS, 'stop');
+    stop2.setAttribute('offset', '60%');
+    stop2.setAttribute('stop-color', '#0D213A');
+    var stop3 = document.createElementNS(NS, 'stop');
+    stop3.setAttribute('offset', '100%');
+    stop3.setAttribute('stop-color', '#071222');
+
+    bevelGrad.appendChild(stop1);
+    bevelGrad.appendChild(stop2);
+    bevelGrad.appendChild(stop3);
+    defs.appendChild(bevelGrad);
+    svg.appendChild(defs);
+
     var shock = document.createElementNS(NS, 'circle');
     shock.setAttribute('cx', '320');
     shock.setAttribute('cy', '320');
@@ -96,11 +150,10 @@
     shock.setAttribute('class', 'intro-shockwave');
     svg.appendChild(shock);
 
-    // Anel externo de travamento do disco
     var outerRing = document.createElementNS(NS, 'circle');
     outerRing.setAttribute('cx', '320');
     outerRing.setAttribute('cy', '320');
-    outerRing.setAttribute('r', '302');
+    outerRing.setAttribute('r', '298');
     outerRing.setAttribute('fill', 'none');
     outerRing.setAttribute('stroke', '#63DCFF');
     outerRing.setAttribute('stroke-width', '2.5');
@@ -111,43 +164,49 @@
     var cx = 320;
     var cy = 320;
     var rIn = 122;
-    var rOut = 290;
-    var halfAngle = 34.2; // Deixa um fino canal técnico entre as fatias unidas
+    var rOut = 288;
+    var halfAngle = 35.2;
 
     PIECES.forEach(function (piece) {
       var g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'intro-wedge-group');
       g.style.setProperty('--tx', piece.tx + 'px');
       g.style.setProperty('--ty', piece.ty + 'px');
+      g.style.setProperty('--tz', (piece.tz || 32) + 'px');
+      g.style.setProperty('--rx', (piece.rx || 0) + 'deg');
+      g.style.setProperty('--ry', (piece.ry || 0) + 'deg');
       g.style.setProperty('--rot', piece.rot + 'deg');
       g.style.setProperty('--float-delay', piece.delay);
-      g.style.transform = 'translate(' + piece.tx + 'px, ' + piece.ty + 'px) rotate(' + piece.rot + 'deg) scale(0.95)';
+      g.style.transform =
+        'translate3d(' + piece.tx + 'px, ' + piece.ty + 'px, ' + (piece.tz || 32) + 'px) ' +
+        'rotateX(' + (piece.rx || 0) + 'deg) rotateY(' + (piece.ry || 0) + 'deg) rotateZ(' + piece.rot + 'deg) scale(0.95)';
 
       var a1 = piece.centerAngle - halfAngle;
       var a2 = piece.centerAngle + halfAngle;
 
-      var p1 = polarToCartesian(cx, cy, rIn, a1);
-      var p2 = polarToCartesian(cx, cy, rIn, a2);
-      var p3 = polarToCartesian(cx, cy, rOut, a1);
-      var p4 = polarToCartesian(cx, cy, rOut, a2);
+      // Camada inferior deslocada para simular espessura da peça
+      var basePath = document.createElementNS(NS, 'path');
+      basePath.setAttribute('d', buildWedgePath(cx + 3, cy + 5, rIn, rOut, a1, a2));
+      basePath.setAttribute('fill', '#050E1A');
+      basePath.setAttribute('opacity', '0.85');
+      g.appendChild(basePath);
 
-      var d = [
-        'M', p1.x.toFixed(2), p1.y.toFixed(2),
-        'L', p3.x.toFixed(2), p3.y.toFixed(2),
-        'A', rOut, rOut, 0, 0, 1, p4.x.toFixed(2), p4.y.toFixed(2),
-        'L', p2.x.toFixed(2), p2.y.toFixed(2),
-        'A', rIn, rIn, 0, 0, 0, p1.x.toFixed(2), p1.y.toFixed(2),
-        'Z'
-      ].join(' ');
-
+      // Face principal com relevo
       var wedgePath = document.createElementNS(NS, 'path');
-      wedgePath.setAttribute('d', d);
-      wedgePath.setAttribute('fill', '#0D213A');
+      wedgePath.setAttribute('d', buildWedgePath(cx, cy, rIn, rOut, a1, a2));
+      wedgePath.setAttribute('fill', 'url(#wedge3dSurface)');
       wedgePath.setAttribute('stroke', piece.accent);
       wedgePath.setAttribute('stroke-width', '2.5');
       g.appendChild(wedgePath);
 
-      // Arco de destaque na borda externa da fatia
+      // Chanfro interno sutil
+      var innerBevel = document.createElementNS(NS, 'path');
+      innerBevel.setAttribute('d', buildWedgePath(cx, cy, rIn + 4, rOut - 4, a1 + 0.8, a2 - 0.8));
+      innerBevel.setAttribute('fill', 'none');
+      innerBevel.setAttribute('stroke', 'rgba(237, 247, 255, 0.16)');
+      innerBevel.setAttribute('stroke-width', '1.2');
+      g.appendChild(innerBevel);
+
       var arcOuter1 = polarToCartesian(cx, cy, rOut - 6, a1 + 2);
       var arcOuter2 = polarToCartesian(cx, cy, rOut - 6, a2 - 2);
       var arcD = [
@@ -162,8 +221,7 @@
       arcLine.setAttribute('stroke-linecap', 'round');
       g.appendChild(arcLine);
 
-      // Número e Título dentro de cada fatia
-      var numPos = polarToCartesian(cx, cy, 178, piece.centerAngle);
+      var numPos = polarToCartesian(cx, cy, 176, piece.centerAngle);
       var numText = document.createElementNS(NS, 'text');
       numText.setAttribute('x', numPos.x.toFixed(1));
       numText.setAttribute('y', numPos.y.toFixed(1));
@@ -176,7 +234,7 @@
       numText.textContent = piece.index;
       g.appendChild(numText);
 
-      var titlePos = polarToCartesian(cx, cy, 224, piece.centerAngle);
+      var titlePos = polarToCartesian(cx, cy, 222, piece.centerAngle);
       var titleText = document.createElementNS(NS, 'text');
       titleText.setAttribute('x', titlePos.x.toFixed(1));
       titleText.setAttribute('y', titlePos.y.toFixed(1));
@@ -185,8 +243,8 @@
       titleText.setAttribute('fill', '#EDF7FF');
       titleText.setAttribute('font-family', 'sans-serif');
       titleText.setAttribute('font-weight', 'bold');
-      titleText.setAttribute('font-size', '14');
-      titleText.setAttribute('letter-spacing', '1.2');
+      titleText.setAttribute('font-size', '13.5');
+      titleText.setAttribute('letter-spacing', '1.1');
       titleText.textContent = piece.title;
       g.appendChild(titleText);
 
@@ -195,7 +253,6 @@
 
     stageWrap.appendChild(svg);
 
-    // Botão central com a Logo
     var centerBtn = document.createElement('button');
     centerBtn.type = 'button';
     centerBtn.id = 'intro-logo-trigger';
@@ -206,7 +263,6 @@
 
     overlay.appendChild(stageWrap);
 
-    // Legenda orientativa abaixo do conjunto
     var caption = document.createElement('div');
     caption.className = 'intro-caption px-4 space-y-1.5';
     caption.innerHTML =
@@ -232,18 +288,20 @@
         window.triggerGlobalFx(cxPos, cyPos, '#63DCFF');
       }
 
-      // Une as 5 partes no centro
       overlay.classList.add('is-assembling');
 
-      // Após o encaixe completo (1.15s), dissolve para revelar o disco real
+      setTimeout(function () {
+        overlay.classList.add('is-locking');
+      }, 980);
+
       setTimeout(function () {
         overlay.classList.add('is-finished');
         setTimeout(function () {
           if (overlay && overlay.parentNode) {
             overlay.parentNode.removeChild(overlay);
           }
-        }, 600);
-      }, 1180);
+        }, 520);
+      }, 1240);
     }
 
     centerBtn.addEventListener('click', triggerAssembly);
@@ -255,7 +313,6 @@
     });
   }
 
-  // Atalho opcional de ensaio: Shift + R limpa a flag da sessão e recarrega a abertura
   document.addEventListener('keydown', function (e) {
     if (e.shiftKey && (e.key === 'R' || e.key === 'r')) {
       try {
