@@ -63,3 +63,18 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img, svg, canvas, video {
+  max-width: 100%;
+}

@@ -14,16 +14,12 @@
   <link rel="stylesheet" href="../assets/css/global.css">
   <link rel="stylesheet" href="../assets/css/pages/resultados.css">
 </head>
-<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary overflow-x-clip">
 
-  <div class="relative min-h-screen w-full overflow-x-hidden flex flex-col justify-between bg-dark-surface">
-    <!-- Aura radial -->
+  <div class="relative min-h-screen w-full max-w-full overflow-x-clip flex flex-col justify-between bg-dark-surface">
     <div aria-hidden="true" class="pointer-events-none fixed inset-0" style="background: radial-gradient(circle at 22% 20%, rgba(99, 220, 255, 0.14), transparent 52%), radial-gradient(circle at 80% 78%, rgba(255, 138, 28, 0.11), transparent 48%);"></div>
-
-    <!-- Fundo 3D WebGL -->
     <canvas id="three-bg-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full"></canvas>
 
-    <!-- Disco ampliado ao fundo (baixa nitidez e leve para GPU) -->
     <div id="bg-disc-layer" class="bg-disc-backdrop" aria-hidden="true">
       <div class="bg-disc-rig relative flex items-center justify-center">
         <svg viewBox="0 0 640 640" class="w-full h-full overflow-visible select-none">
@@ -37,28 +33,26 @@
       </div>
     </div>
 
-    <!-- Grade técnica pontilhada -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 opacity-20" style="background-image: radial-gradient(#325D84 1px, transparent 1px); background-size: 28px 28px;"></div>
 
-    <!-- Barra Superior -->
-    <header class="relative z-30 w-full px-6 py-3 flex items-center justify-between border-b border-dark-outline-variant bg-dark-surface-container-low/95">
-      <div class="flex items-center gap-3">
-        <span role="status" class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums">SENAI</span>
-        <div class="flex items-center gap-2">
-          <span class="font-headline text-title-lg text-dark-on-surface">Escuderia Full Tech</span>
-          <span class="text-dark-outline-variant" aria-hidden="true">/</span>
-          <span class="font-label text-label-lg text-dark-primary">05 · Resultados</span>
+    <header class="relative z-30 w-full px-4 md:px-6 py-2.5 flex items-center justify-between gap-2 border-b border-dark-outline-variant bg-dark-surface-container-low/95">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span role="status" class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums shrink-0">SENAI</span>
+        <div class="flex items-center gap-2 min-w-0 truncate">
+          <span class="font-headline text-title-lg text-dark-on-surface truncate">Escuderia Full Tech</span>
+          <span class="text-dark-outline-variant shrink-0" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-dark-primary shrink-0">05 · Resultados</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <div class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant">
           <span role="status" aria-label="Execução local" class="inline-block w-2 h-2 rounded-full bg-dark-tertiary"></span>
           <span id="data-source-badge" class="font-label text-label-sm text-dark-on-surface-variant">Dashboard Interativo · Offline</span>
         </div>
 
-        <a href="../index.html" class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <a href="../index.html" class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
           <span>Voltar ao disco</span>
         </a>
 
@@ -68,16 +62,13 @@
       </div>
     </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-6 py-3 flex flex-col gap-3 animate-stage-in">
-
-      <!-- Cabeçalho Executivo + Filtro por Curso -->
-      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3.5">
-        <div class="flex flex-col gap-0.5">
-          <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">Escola Integradora (SENAI) · Painel Executivo de Impacto &amp; Diagnóstico Operacional</span>
-          <h1 class="font-headline text-headline-md text-dark-on-surface leading-tight">Resultados do Projeto Piloto</h1>
+    <main class="relative z-10 flex-1 w-full max-w-[1800px] mx-auto px-4 md:px-6 2xl:px-10 py-3 flex flex-col gap-3 min-w-0 animate-stage-in">
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-3.5 min-w-0">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider truncate">Escola Integradora (SENAI) · Resultados do Projeto Piloto</span>
+          <h1 class="font-headline text-headline-md text-dark-on-surface leading-tight">Impacto e Percepção dos Alunos</h1>
           <p id="sub-base-label" class="font-body text-label-sm text-dark-on-surface-variant">
-            Base Pareada (4 Cursos Piloto: Eletrotécnica, Alimentos, Confeitaria Noite e Panificação) · Comparativo Antes vs. Depois (%)
+            Cursos Piloto: Eletrotécnica, Alimentos, Confeitaria Noite e Panificação · Comparativo Antes vs. Depois (%)
           </p>
         </div>
 
@@ -93,93 +84,78 @@
         </div>
       </section>
 
-      <!-- 4 Cartões de KPIs no Topo -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <article class="bg-dark-surface-container/95 border-l-4 border-dark-primary border-t border-r border-b border-dark-outline-variant rounded-lg p-3 flex flex-col gap-0.5">
-          <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Integração entre Cursos</span>
-          <strong id="kpi-integracao" class="font-headline text-headline-md text-dark-primary tabular-nums">3,39 → 3,94</strong>
-          <span id="kpi-integracao-sub" class="font-body text-label-sm text-dark-tertiary">+16,2% na média (escala 1–5)</span>
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+        <article class="bg-dark-surface-container/95 border-l-4 border-dark-primary border-t border-r border-b border-dark-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-4 min-w-0">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Integração entre Cursos</span>
+            <strong id="kpi-integracao" class="font-headline text-headline-md text-dark-primary tabular-nums">3,39 → 3,95</strong>
+            <span id="kpi-integracao-sub" class="font-body text-label-sm text-dark-tertiary">+16,4% de avanço na média (escala de 1 a 5)</span>
+          </div>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-dark-primary/15 border border-dark-primary/40 font-mono text-label-sm text-dark-primary shrink-0">Antes → Depois</span>
         </article>
 
-        <article class="bg-dark-surface-container/95 border-l-4 border-dark-tertiary border-t border-r border-b border-dark-outline-variant rounded-lg p-3 flex flex-col gap-0.5">
-          <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Satisfação Geral (Pós)</span>
-          <strong id="kpi-satisfacao" class="font-headline text-headline-md text-dark-tertiary tabular-nums">73,1%</strong>
-          <span id="kpi-satisfacao-sub" class="font-body text-label-sm text-dark-on-surface-variant">Avaliaram com nota 4 ou 5 (Média 4,02)</span>
-        </article>
-
-        <article class="bg-dark-surface-container/95 border-l-4 border-dark-secondary border-t border-r border-b border-dark-outline-variant rounded-lg p-3 flex flex-col gap-0.5">
-          <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Assimetria de Papel</span>
-          <strong id="kpi-assimetria" class="font-headline text-headline-md text-dark-secondary tabular-nums">+35,9 p.p.</strong>
-          <span id="kpi-assimetria-sub" class="font-body text-label-sm text-dark-on-surface-variant">Fornecedor (95,2%) vs. Cliente (59,3%)</span>
-        </article>
-
-        <article class="bg-dark-surface-container/95 border-l-4 border-brand-emerald border-t border-r border-b border-dark-outline-variant rounded-lg p-3 flex flex-col gap-0.5">
-          <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Adequação do Cronograma</span>
-          <strong id="kpi-cronograma" class="font-headline text-headline-md text-dark-on-surface tabular-nums">75,0%</strong>
-          <span id="kpi-cronograma-sub" class="font-body text-label-sm text-dark-on-surface-variant">Consideraram o tempo ideal para entregas</span>
+        <article class="bg-dark-surface-container/95 border-l-4 border-dark-tertiary border-t border-r border-b border-dark-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-4 min-w-0">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Satisfação Geral com o Piloto</span>
+            <strong id="kpi-satisfacao" class="font-headline text-headline-md text-dark-tertiary tabular-nums">74,5%</strong>
+            <span id="kpi-satisfacao-sub" class="font-body text-label-sm text-dark-on-surface-variant">Avaliaram a experiência com nota 4 ou 5 (Média 4,04)</span>
+          </div>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-dark-tertiary/15 border border-dark-tertiary/40 font-mono text-label-sm text-dark-tertiary shrink-0">Aprovação</span>
         </article>
       </section>
 
-      <!-- Grade 2x2 com os 4 Gráficos Dinâmicos -->
-      <section class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <!-- 1. Likert Divergente -->
-        <article data-chart-key="c1" role="button" tabindex="0" aria-label="Ampliar gráfico 1: Deslocamento da Percepção de Integração" class="chart-trigger-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-3 min-w-0">
+        <article data-chart-key="c1" role="button" tabindex="0" aria-label="Ampliar gráfico 1: Satisfação Geral com a Experiência" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">1. Deslocamento da Percepção de Integração (Likert)</h2>
-              <p id="desc-c1" class="font-body text-label-sm text-dark-on-surface-variant">Isolamento (notas 1–2): 21,2% → 13,5% · Alta integração (notas 4–5): 46,9% → 67,3%.</p>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">1. Satisfação Geral com a Experiência</h2>
+              <p id="desc-c1" class="font-body text-label-sm text-dark-on-surface-variant">Distribuição das notas dadas pelos alunos após participarem do projeto.</p>
             </div>
             <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary shrink-0">Ampliar</span>
           </div>
-          <div id="chart-integracao" class="chart-box"></div>
+          <div id="chart-satisfacao-pizza" class="chart-box"></div>
         </article>
 
-        <!-- 2. Dumbbell Habilidades -->
-        <article data-chart-key="c2" role="button" tabindex="0" aria-label="Ampliar gráfico 2: Gap de Habilidades" class="chart-trigger-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
+        <article data-chart-key="c2" role="button" tabindex="0" aria-label="Ampliar gráfico 2: Percepção de Integração Antes vs Depois" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">2. Gap de Habilidades: Expectativa vs. Prática</h2>
-              <p id="desc-c2" class="font-body text-label-sm text-dark-on-surface-variant">Trabalho em Equipe (+11,8 p.p.) e Gestão de Conflitos (+23,1 p.p.) superaram a expectativa inicial.</p>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">2. Percepção de Integração: Antes vs. Depois</h2>
+              <p id="desc-c2" class="font-body text-label-sm text-dark-on-surface-variant">Comparação direta entre o início e o encerramento do projeto integrado.</p>
             </div>
             <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary shrink-0">Ampliar</span>
           </div>
-          <div id="chart-habilidades" class="chart-box"></div>
+          <div id="chart-integracao-barras" class="chart-box"></div>
         </article>
 
-        <!-- 3. Assimetria Cliente vs. Fornecedor -->
-        <article data-chart-key="c3" role="button" tabindex="0" aria-label="Ampliar gráfico 3: Assimetria de Experiência" class="chart-trigger-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
+        <article data-chart-key="c3" role="button" tabindex="0" aria-label="Ampliar gráfico 3: Habilidades Desenvolvidas na Prática" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">3. Assimetria de Experiência: Cliente vs. Fornecedor</h2>
-              <p id="desc-c3" class="font-body text-label-sm text-dark-on-surface-variant">Turmas fornecedoras reportaram maior integração (95,2% vs. 44,4%) e satisfação (95,2% vs. 59,3%).</p>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">3. Habilidades Desenvolvidas na Prática (%)</h2>
+              <p id="desc-c3" class="font-body text-label-sm text-dark-on-surface-variant">Competências que os alunos mais perceberam evoluir durante as entregas.</p>
             </div>
             <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary shrink-0">Ampliar</span>
           </div>
-          <div id="chart-assimetria" class="chart-box"></div>
+          <div id="chart-habilidades-barras" class="chart-box"></div>
         </article>
 
-        <!-- 4. Mapa de Calor Gargalos -->
-        <article data-chart-key="c4" role="button" tabindex="0" aria-label="Ampliar gráfico 4: Mapa de Calor de Gargalos" class="chart-trigger-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
+        <article data-chart-key="c4" role="button" tabindex="0" aria-label="Ampliar gráfico 4: Principais Desafios Relatados" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">4. Mapa de Calor: Gargalos por Curso (%)</h2>
-              <p id="desc-c4" class="font-body text-label-sm text-dark-on-surface-variant">Eletrotécnica concentra atrito em comunicação (50%); Confeitaria Noite em prazos/horários (42%).</p>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">4. Principais Desafios Relatados (%)</h2>
+              <p id="desc-c4" class="font-body text-label-sm text-dark-on-surface-variant">O que funcionou sem atritos e o que precisa de melhoria na comunicação.</p>
             </div>
             <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary shrink-0">Ampliar</span>
           </div>
-          <div id="chart-gargalos" class="chart-box"></div>
+          <div id="chart-desafios-pizza" class="chart-box"></div>
         </article>
       </section>
-
     </main>
 
-    <!-- Barra Inferior -->
-    <footer class="relative z-30 w-full px-6 py-2 flex items-center justify-between border-t border-dark-outline-variant bg-dark-surface-container-low/95">
+    <footer class="relative z-30 w-full px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 border-t border-dark-outline-variant bg-dark-surface-container-low/95">
       <span class="font-label text-label-sm text-dark-on-surface-variant">05 · Resultados — Escola Técnica Integradora</span>
       <span class="font-label text-label-sm text-dark-on-surface-variant">Clique num gráfico para ampliar · Esc para fechar ou voltar ao disco</span>
     </footer>
 
-    <!-- Spotlight Central Animado do Gráfico Selecionado -->
     <div id="chart-spotlight-modal" role="dialog" aria-modal="true" aria-labelledby="spotlight-title" class="hidden fixed inset-0 z-40 items-center justify-center p-4 md:p-6 bg-dark-surface-dim/85">
       <div id="spotlight-panel" class="spotlight-card-anim w-full max-w-4xl bg-dark-surface-container border-2 border-dark-primary rounded-xl p-5 flex flex-col gap-3 shadow-2xl">
         <div class="flex items-start justify-between gap-4 border-b border-dark-outline-variant pb-3">

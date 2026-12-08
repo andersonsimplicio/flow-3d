@@ -1,0 +1,160 @@
+.intro-disc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, rgba(11, 28, 51, 0.86) 0%, rgba(5, 13, 26, 0.96) 72%);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), visibility 550ms ease;
+  overflow: hidden;
+}
+
+.intro-disc-overlay.is-finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-stage-wrap {
+  position: relative;
+  width: min(86vw, 76vh, 680px);
+  height: min(86vw, 76vh, 680px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+}
+
+/* Cada fatia começa separada (deslocada radialmente) */
+.intro-wedge-group {
+  transform-origin: 320px 320px;
+  transition: transform 1050ms cubic-bezier(0.16, 1, 0.3, 1), filter 900ms ease;
+  will-change: transform;
+}
+
+.intro-disc-overlay:not(.is-assembling) .intro-wedge-group {
+  animation: wedgeFloat 3.6s ease-in-out infinite alternate;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.intro-disc-overlay.is-assembling .intro-wedge-group {
+  transform: translate(0px, 0px) rotate(0deg) scale(1) !important;
+  animation: none !important;
+}
+
+@keyframes wedgeFloat {
+  0% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.94);
+  }
+  100% {
+    transform: translate(calc(var(--tx) * 1.08), calc(var(--ty) * 1.08)) rotate(calc(var(--rot) * -0.6)) scale(0.97);
+  }
+}
+
+/* Anel externo que trava após a união */
+.intro-outer-lock-ring {
+  transform-origin: 320px 320px;
+  transform: scale(1.28);
+  opacity: 0;
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1) 180ms, opacity 700ms ease 180ms;
+}
+
+.intro-disc-overlay.is-assembling .intro-outer-lock-ring {
+  transform: scale(1);
+  opacity: 0.95;
+}
+
+/* Onda de choque no clique */
+.intro-shockwave {
+  transform-origin: 320px 320px;
+  transform: scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-disc-overlay.is-assembling .intro-shockwave {
+  animation: shockwaveExpand 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Botão central com a Logo da Escuderia */
+.intro-center-trigger {
+  position: absolute;
+  width: 34.5%;
+  height: 34.5%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 45%, #112B4A 0%, #09182B 82%);
+  border: 3px solid #63DCFF;
+  box-shadow: 0 0 0 8px rgba(99, 220, 255, 0.1), 0 0 38px rgba(99, 220, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2vw, 24px);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+  animation: corePulse 2.4s ease-in-out infinite;
+}
+
+.intro-center-trigger:hover,
+.intro-center-trigger:focus-visible {
+  transform: scale(1.06);
+  border-color: #FF8A1C;
+  box-shadow: 0 0 0 12px rgba(255, 138, 28, 0.16), 0 0 52px rgba(99, 220, 255, 0.55);
+  outline: none;
+}
+
+.intro-disc-overlay.is-assembling .intro-center-trigger {
+  animation: none;
+  transform: scale(1);
+  border-color: #2DD4BF;
+  box-shadow: 0 0 46px rgba(45, 212, 191, 0.65);
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(99, 220, 255, 0.12), 0 0 32px rgba(99, 220, 255, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 16px rgba(99, 220, 255, 0.04), 0 0 54px rgba(99, 220, 255, 0.58);
+  }
+}
+
+/* Legenda inferior da pré-tela */
+.intro-caption {
+  margin-top: clamp(0.75rem, 2vh, 1.5rem);
+  text-align: center;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.intro-disc-overlay.is-assembling .intro-caption {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-wedge-group,
+  .intro-center-trigger,
+  .intro-outer-lock-ring {
+    animation: none !important;
+    transition-duration: 150ms !important;
+  }
+}

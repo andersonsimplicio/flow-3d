@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 · Inovação — Escuderia Full Tech</title>
+
+  <script src="../assets/js/libs/tailwindcss.js"></script>
+  <script src="../assets/js/libs/tailwind-config.js"></script>
+  <script src="../assets/js/libs/three.min.js"></script>
+
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/inovacao.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary overflow-x-clip">
+
+  <div class="relative min-h-screen w-full max-w-full overflow-x-clip flex flex-col justify-between bg-dark-surface">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0" style="background: radial-gradient(circle at 22% 20%, rgba(99, 220, 255, 0.14), transparent 52%), radial-gradient(circle at 80% 78%, rgba(255, 138, 28, 0.11), transparent 48%);"></div>
+    <canvas id="three-bg-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full"></canvas>
+
+    <div id="bg-disc-layer" class="bg-disc-backdrop" aria-hidden="true">
+      <div class="bg-disc-rig relative flex items-center justify-center">
+        <svg viewBox="0 0 640 640" class="w-full h-full overflow-visible select-none">
+          <circle cx="320" cy="320" r="300" fill="#09182B" stroke="#487BA8" stroke-width="2"></circle>
+          <g id="bg-wedges-layer"></g>
+          <circle cx="320" cy="320" r="120" fill="#0B1C33" stroke="#63DCFF" stroke-width="3"></circle>
+        </svg>
+        <div class="absolute w-[33.5%] h-[33.5%] rounded-full bg-dark-surface-container-low flex items-center justify-center p-4">
+          <img src="../assets/img/logo.png" alt="" class="w-full h-full object-contain">
+        </div>
+      </div>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 opacity-20" style="background-image: radial-gradient(#325D84 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <header class="relative z-30 w-full px-4 md:px-6 py-2.5 flex items-center justify-between gap-2 border-b border-dark-outline-variant bg-dark-surface-container-low/95">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span role="status" class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums shrink-0">SENAI</span>
+        <div class="flex items-center gap-2 min-w-0 truncate">
+          <span class="font-headline text-title-lg text-dark-on-surface truncate">Escuderia Full Tech</span>
+          <span class="text-dark-outline-variant shrink-0" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-dark-primary shrink-0">04 · Inovação</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span role="status" aria-label="Execução local" class="inline-block w-2 h-2 rounded-full bg-dark-tertiary"></span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Entrega 05 · Protótipo</span>
+        </div>
+
+        <a href="../index.html" class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span>Voltar ao disco</span>
+        </a>
+
+        <button id="btn-fullscreen" type="button" aria-label="Alternar tela cheia" title="Tela cheia (F)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="inova-main relative z-10 flex-1 w-full max-w-[1800px] mx-auto px-4 md:px-6 2xl:px-10 py-3 flex flex-col gap-3 min-w-0 animate-stage-in">
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl px-4 py-3 min-w-0">
+        <div class="space-y-0.5 min-w-0">
+          <span class="block font-mono text-xs 2xl:text-sm text-dark-secondary uppercase tracking-wider truncate">Entrega 05 · Protótipo Representativo Técnico-Documental · SENAI Barbacena/MG</span>
+          <h1 class="inova-page-title font-headline text-dark-on-surface leading-tight">Evidências e Registros do Protótipo</h1>
+          <p id="inova-hint-text" class="inova-subtitle font-body text-dark-on-surface-variant">
+            Clique em qualquer carta para revelar todas as evidências desta etapa.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div id="inova-filters" role="tablist" aria-label="Etapas do protótipo" class="flex flex-wrap items-center gap-1.5 md:gap-2">
+            <button type="button" role="tab" aria-selected="true" data-filter="DIAGNOSTICO" class="inova-filter-btn is-active px-3 py-1.5 rounded-full font-mono border transition-colors">01 · Diagnóstico em Campo</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="CARGAS" class="inova-filter-btn px-3 py-1.5 rounded-full font-mono border transition-colors">02 · Quadro de Cargas</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="NECESSIDADES" class="inova-filter-btn px-3 py-1.5 rounded-full font-mono border transition-colors">03 · Necessidades &amp; OS</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="CAD" class="inova-filter-btn px-3 py-1.5 rounded-full font-mono border transition-colors">04 · Modelagem CAD</button>
+          </div>
+
+          <button type="button" id="btn-flip-toggle" class="inova-filter-btn px-3 py-1.5 rounded-full font-mono border text-dark-tertiary hover:border-dark-tertiary transition-colors">
+            Virar Cartas
+          </button>
+        </div>
+      </section>
+
+      <section id="inovacao-cards-grid" class="inova-cards-grid flex-1 grid gap-3.5 2xl:gap-5 items-stretch min-w-0"></section>
+    </main>
+
+    <footer class="relative z-30 w-full px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 border-t border-dark-outline-variant bg-dark-surface-container-low/95">
+      <span class="font-label text-label-sm text-dark-on-surface-variant">04 · Inovação — Grand Prix de Inovação · Escola Técnica Integradora</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant">1º clique vira as cartas · 2º clique amplia · Esc fecha</span>
+    </footer>
+
+    <div id="photo-lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="hidden fixed inset-0 z-50 items-center justify-center p-3 md:p-6 bg-dark-surface-dim/90">
+      <div id="lightbox-panel" class="lightbox-card-anim w-full max-w-6xl bg-dark-surface-container border-2 border-dark-primary rounded-xl p-4 md:p-5 flex flex-col gap-3 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 border-b border-dark-outline-variant pb-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lightbox-badge" class="px-2.5 py-0.5 rounded-full bg-dark-primary/15 border border-dark-primary/50 font-mono text-xs text-dark-primary uppercase"></span>
+              <span id="lightbox-counter" class="font-mono text-xs text-dark-on-surface-variant"></span>
+            </div>
+            <h2 id="lightbox-title" class="font-headline text-title-lg md:text-headline-md text-dark-on-surface mt-1"></h2>
+            <p id="lightbox-desc" class="font-body text-body-md text-dark-on-surface-variant"></p>
+          </div>
+
+          <button id="lightbox-close-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg font-semibold shrink-0 hover:opacity-90 transition-opacity">
+            <span>Fechar (Esc)</span>
+          </button>
+        </div>
+
+        <div class="relative flex items-center justify-center bg-[#060E1A] border border-dark-outline-variant rounded-lg overflow-hidden h-[56vh] md:h-[65vh]">
+          <button id="lightbox-prev-btn" type="button" aria-label="Foto anterior" class="absolute left-3 z-10 w-10 h-10 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:border-dark-primary hover:text-dark-primary transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full object-contain select-none">
+
+          <button id="lightbox-next-btn" type="button" aria-label="Próxima foto" class="absolute right-3 z-10 w-10 h-10 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:border-dark-primary hover:text-dark-primary transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/global.js"></script>
+  <script src="../assets/js/pages/inovacao.js"></script>
+</body>
+</html>

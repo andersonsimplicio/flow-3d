@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 · Integração — Escuderia Full Tech</title>
+
+  <script src="../assets/js/libs/tailwindcss.js"></script>
+  <script src="../assets/js/libs/tailwind-config.js"></script>
+  <script src="../assets/js/libs/three.min.js"></script>
+
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/integracao.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary overflow-x-clip">
+
+  <div class="relative min-h-screen w-full max-w-full overflow-x-clip flex flex-col justify-between bg-dark-surface">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0" style="background: radial-gradient(circle at 22% 20%, rgba(99, 220, 255, 0.14), transparent 52%), radial-gradient(circle at 80% 78%, rgba(255, 138, 28, 0.11), transparent 48%);"></div>
+    <canvas id="three-bg-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full"></canvas>
+
+    <div id="bg-disc-layer" class="bg-disc-backdrop" aria-hidden="true">
+      <div class="bg-disc-rig relative flex items-center justify-center">
+        <svg viewBox="0 0 640 640" class="w-full h-full overflow-visible select-none">
+          <circle cx="320" cy="320" r="300" fill="#09182B" stroke="#487BA8" stroke-width="2"></circle>
+          <g id="bg-wedges-layer"></g>
+          <circle cx="320" cy="320" r="120" fill="#0B1C33" stroke="#63DCFF" stroke-width="3"></circle>
+        </svg>
+        <div class="absolute w-[33.5%] h-[33.5%] rounded-full bg-dark-surface-container-low flex items-center justify-center p-4">
+          <img src="../assets/img/logo.png" alt="" class="w-full h-full object-contain">
+        </div>
+      </div>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 opacity-20" style="background-image: radial-gradient(#325D84 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <header class="relative z-30 w-full px-4 md:px-6 py-2.5 flex items-center justify-between gap-2 border-b border-dark-outline-variant bg-dark-surface-container-low/95">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span role="status" class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums shrink-0">SENAI</span>
+        <div class="flex items-center gap-2 min-w-0 truncate">
+          <span class="font-headline text-title-lg text-dark-on-surface truncate">Escuderia Full Tech</span>
+          <span class="text-dark-outline-variant shrink-0" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-dark-primary shrink-0">03 · Integração</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span role="status" aria-label="Execução local" class="inline-block w-2 h-2 rounded-full bg-dark-tertiary"></span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Fluxo Integrado · Offline</span>
+        </div>
+
+        <a href="../index.html" class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span>Voltar ao disco</span>
+        </a>
+
+        <button id="btn-fullscreen" type="button" aria-label="Alternar tela cheia" title="Tela cheia (F)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="piloto-integrado" class="relative z-10 flex-1 w-full max-w-[1800px] mx-auto px-4 md:px-6 2xl:px-10 py-4 flex flex-col justify-between gap-4 min-w-0 animate-stage-in">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 min-w-0">
+        <div class="space-y-1 min-w-0">
+          <span class="block font-mono uppercase tracking-wider text-dark-primary font-semibold integ-kicker truncate">03 · Integração · Escola Técnica Integradora (Entrega 05)</span>
+          <h1 class="font-headline text-dark-on-surface leading-tight integ-title">Plano Piloto</h1>
+        </div>
+
+        <div id="pilot-tabs" role="tablist" aria-label="Etapas do Plano Piloto" class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" role="tab" aria-selected="true" data-pilot-step="0" class="pilot-tab is-active px-4 py-2 rounded-full font-mono font-medium border transition-colors">1 · Plano Piloto</button>
+          <button type="button" role="tab" aria-selected="false" data-pilot-step="1" class="pilot-tab px-4 py-2 rounded-full font-mono font-medium border transition-colors">2 · Eletrotécnica</button>
+          <button type="button" role="tab" aria-selected="false" data-pilot-step="2" class="pilot-tab px-4 py-2 rounded-full font-mono font-medium border transition-colors">3 · CAD: Layout Equipamentos</button>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-1 lg:grid-cols-[1fr_190px_1fr] items-stretch gap-3 lg:gap-0 flex-1 min-w-0">
+        <article class="bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-5 lg:p-7 flex flex-col justify-between gap-4 min-w-0">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between font-mono uppercase tracking-wider text-dark-primary font-semibold integ-tag">
+              <span>Área Demandante</span>
+              <span>Alimentos</span>
+            </div>
+            <h2 class="font-headline text-dark-on-surface integ-card-title">Técnico em Alimentos</h2>
+            <p class="font-body text-dark-on-surface-variant leading-relaxed integ-body">
+              Conheceu o ambiente operacional, discutiu as necessidades produtivas, identificou os equipamentos e compreendeu que uma linha de produção depende de outros profissionais para funcionar.
+            </p>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4">
+            <span class="block font-mono uppercase tracking-wider text-dark-primary font-semibold integ-box-label">Resultado da Integração</span>
+            <p class="font-body text-dark-on-surface mt-1 leading-snug integ-box-text">
+              Protótipo técnico-documental validado na Entrega 05, pronto para análise e implantação posterior.
+            </p>
+          </div>
+        </article>
+
+        <div class="energy-bridge flex lg:flex-col items-center justify-center py-2 lg:py-0 select-none shrink-0" aria-hidden="true">
+          <svg class="w-full h-16 lg:w-44 lg:h-56 overflow-visible" viewBox="0 0 160 180">
+            <defs>
+              <linearGradient id="energyBusTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#63DCFF" />
+                <stop offset="50%" stop-color="#2DD4BF" />
+                <stop offset="100%" stop-color="#FF8A1C" />
+              </linearGradient>
+              <linearGradient id="energyBusBot" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#FF8A1C" />
+                <stop offset="50%" stop-color="#2DD4BF" />
+                <stop offset="100%" stop-color="#63DCFF" />
+              </linearGradient>
+            </defs>
+
+            <polyline class="bus-track" points="6,66 44,66 62,90 98,90 116,66 154,66" fill="none" />
+            <polyline class="bus-pulse-fwd" points="6,66 44,66 62,90 98,90 116,66 154,66" fill="none" stroke="url(#energyBusTop)" />
+
+            <polyline class="bus-track" points="154,114 116,114 98,90 62,90 44,114 6,114" fill="none" />
+            <polyline class="bus-pulse-rev" points="154,114 116,114 98,90 62,90 44,114 6,114" fill="none" stroke="url(#energyBusBot)" />
+
+            <circle cx="6" cy="66" r="3.5" fill="#63DCFF" />
+            <circle cx="6" cy="114" r="3.5" fill="#2DD4BF" />
+            <circle cx="154" cy="66" r="3.5" fill="#FF8A1C" />
+            <circle cx="154" cy="114" r="3.5" fill="#2DD4BF" />
+
+            <circle cx="80" cy="90" r="21" fill="#0B1C33" stroke="#63DCFF" stroke-width="2" />
+            <circle class="energy-ring" cx="80" cy="90" r="26" fill="none" stroke="#2DD4BF" stroke-width="1.5" />
+            <path d="M 82 77 L 72 91 L 79 91 L 77 103 L 88 89 L 81 89 Z" fill="#63DCFF" />
+          </svg>
+          <span class="font-mono uppercase tracking-widest text-dark-primary font-semibold mt-1 text-center integ-box-label">Fluxo Integrado</span>
+        </div>
+
+        <article class="bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-5 lg:p-7 flex flex-col justify-between gap-4 min-w-0">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between font-mono uppercase tracking-wider text-dark-secondary font-semibold integ-tag">
+              <span>Área Solucionadora</span>
+              <span>Eletrotécnica</span>
+            </div>
+            <h2 class="font-headline text-dark-on-surface integ-card-title">Técnico em Eletrotécnica</h2>
+            <p class="font-body text-dark-on-surface-variant leading-relaxed integ-body">
+              Desenvolveu o levantamento técnico, o quadro de cargas e a representação do projeto em software CAD a partir das necessidades reais levantadas com os estudantes de Alimentos.
+            </p>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4">
+            <span class="block font-mono uppercase tracking-wider text-dark-secondary font-semibold integ-box-label">Aprendizado na Prática</span>
+            <p class="font-body text-dark-on-surface mt-1 leading-snug integ-box-text">
+              Elaboração de solução técnica baseada em requisitos reais de operação e segurança.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-3.5 min-w-0">
+        <article data-step-card="0" class="step-card is-highlighted bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-4 lg:p-5 transition-colors min-w-0">
+          <span class="font-mono font-semibold text-dark-primary integ-step-title">01 · DIAGNÓSTICO DO AMBIENTE</span>
+          <p class="font-body text-dark-on-surface-variant mt-1 leading-relaxed integ-step-desc">Visita técnica conjunta ao laboratório e discussão das rotinas de produção.</p>
+        </article>
+
+        <article data-step-card="1" class="step-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-4 lg:p-5 transition-colors min-w-0">
+          <span class="font-mono font-semibold text-dark-primary integ-step-title">02 · LEVANTAMENTO &amp; QUADRO DE CARGAS</span>
+          <p class="font-body text-dark-on-surface-variant mt-1 leading-relaxed integ-step-desc">Identificação dos equipamentos e dimensionamento elétrico documentado na Entrega 05.</p>
+        </article>
+
+        <article data-step-card="2" class="step-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-4 lg:p-5 transition-colors min-w-0">
+          <span class="font-mono font-semibold text-dark-primary integ-step-title">03 · PROJETO CAD (ENTREGA TÉCNICA)</span>
+          <p class="font-body text-dark-on-surface-variant mt-1 leading-relaxed integ-step-desc">Representação em software CAD pronta para análise e validação da banca.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="relative z-30 w-full px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 border-t border-dark-outline-variant bg-dark-surface-container-low/95">
+      <span class="font-label text-label-sm text-dark-on-surface-variant">03 · Integração — Escola Técnica Integradora</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant">Esc para voltar ao disco · F para tela cheia</span>
+    </footer>
+  </div>
+
+  <script src="../assets/js/global.js"></script>
+  <script src="../assets/js/pages/integracao.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+@keyframes stageEnter {
+  0% { opacity: 0; transform: translateY(12px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lightboxIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-stage-in { animation: stageEnter 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lightbox-card-anim { animation: lightboxIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.bg-disc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0.08;
+}
+
+.bg-disc-rig {
+  width: clamp(540px, 85vh, 1100px);
+  height: clamp(540px, 85vh, 1100px);
+  transform: perspective(1200px) translate3d(0px, 180px, 140px) rotateX(-6.6deg) rotateY(0deg) scale(2.05);
+  transform-origin: center center;
+}
+
+.inova-page-title { font-size: clamp(1.25rem, 1.8vw, 2.35rem); }
+.inova-subtitle { font-size: clamp(0.82rem, 1vw, 1.15rem); }
+
+.inova-filter-btn {
+  font-size: clamp(0.75rem, 0.85vw, 1.05rem);
+  background-color: rgba(15, 34, 57, 0.85);
+  border-color: rgba(72, 123, 168, 0.45);
+  color: #A9BFD4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.inova-filter-btn:hover, .inova-filter-btn:focus-visible {
+  border-color: #63DCFF;
+  color: #EDF7FF;
+  outline: none;
+}
+
+.inova-filter-btn.is-active {
+  background-color: rgba(99, 220, 255, 0.18);
+  border-color: #63DCFF;
+  color: #EDF7FF;
+  font-weight: 600;
+}
+
+.inova-cards-grid {
+  min-height: clamp(260px, 56vh, 760px);
+}
+
+.magic-card {
+  perspective: 1400px;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: clamp(250px, 44vh, 640px);
+}
+
+.magic-card:focus-visible {
+  outline: 2px solid #63DCFF;
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.magic-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--flip-delay, 0ms);
+}
+
+.magic-card.is-flipped .magic-card-inner {
+  transform: rotateY(180deg);
+}
+
+.magic-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.magic-card-back {
+  background: radial-gradient(circle at 50% 42%, rgba(99, 220, 255, 0.18), rgba(9, 24, 43, 0.98) 68%), #09182B;
+  border: 2px solid #487BA8;
+  box-shadow: inset 0 0 0 5px rgba(11, 28, 51, 0.9), inset 0 0 0 6px rgba(99, 220, 255, 0.32), 0 12px 26px rgba(2, 8, 18, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.85rem, 1.3vw, 1.75rem);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.magic-card:not(.is-flipped):hover .magic-card-back {
+  border-color: #63DCFF;
+  transform: translateY(-3px);
+}
+
+.magic-card-back-emblem {
+  width: clamp(78px, 8vw, 185px);
+  height: clamp(78px, 8vw, 185px);
+  border-radius: 9999px;
+  background: rgba(11, 28, 51, 0.95);
+  border: 2px solid rgba(99, 220, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1vw, 20px);
+  box-shadow: 0 0 28px rgba(99, 220, 255, 0.18);
+}
+
+.magic-card-back-title { font-size: clamp(0.95rem, 1.25vw, 1.75rem); }
+.magic-card-back-sub { font-size: clamp(0.7rem, 0.8vw, 1.05rem); }
+
+.magic-card-front {
+  transform: rotateY(180deg);
+  background-color: rgba(15, 34, 57, 0.96);
+  border: 2px solid #487BA8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.magic-card.is-flipped:hover .magic-card-front {
+  border-color: #63DCFF;
+  box-shadow: 0 14px 28px rgba(2, 8, 18, 0.65);
+}
+
+.magic-card-media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(130px, 24vh, 420px);
+  background-color: #07111F;
+  border-bottom: 1px solid rgba(72, 123, 168, 0.45);
+  overflow: hidden;
+}
+
+.magic-card-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms ease-out;
+}
+
+.magic-card.is-flipped:hover .magic-card-thumb { transform: scale(1.04); }
+.magic-card-title { font-size: clamp(0.9rem, 1.05vw, 1.4rem); }
+.magic-card-desc { font-size: clamp(0.75rem, 0.88vw, 1.1rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-in, .lightbox-card-anim, .magic-card-inner, .magic-card-thumb {
+    animation: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+}

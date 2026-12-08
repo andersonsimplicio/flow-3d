@@ -1,23 +1,12 @@
 @keyframes stageEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .animate-stage-in {
-  animation: stageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stageEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-card-stagger {
-  animation: stageEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Camada do disco ampliado no fundo da página de destino */
 .bg-disc-backdrop {
   position: fixed;
   inset: 0;
@@ -27,34 +16,53 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  opacity: 0.15;
-  filter: blur(1.5px) saturate(0.9);
+  opacity: 0.08;
 }
 
 .bg-disc-rig {
   width: clamp(540px, 85vh, 1100px);
   height: clamp(540px, 85vh, 1100px);
-  transform: perspective(1200px) translate3d(210px, 68px, 140px) rotateX(2deg) rotateY(-6.3deg) scale(2.15);
+  transform: perspective(1200px) translate3d(0px, 180px, 140px) rotateX(-6.6deg) rotateY(0deg) scale(2.05);
   transform-origin: center center;
 }
 
-.bg-disc-wedge-label {
-  paint-order: stroke fill;
-  stroke: rgba(3, 10, 22, 0.85);
-  stroke-width: 3px;
-  stroke-linejoin: round;
+.plan-tab, .carga-filter-btn {
+  background-color: rgba(15, 34, 57, 0.85);
+  border-color: rgba(72, 123, 168, 0.45);
+  color: #A9BFD4;
+  cursor: pointer;
 }
 
-.bg-disc-wedge-index {
-  paint-order: stroke fill;
-  stroke: rgba(3, 10, 22, 0.85);
-  stroke-width: 2px;
-  stroke-linejoin: round;
+.plan-tab:hover, .plan-tab:focus-visible, .carga-filter-btn:hover, .carga-filter-btn:focus-visible {
+  border-color: #63DCFF;
+  color: #EDF7FF;
+  outline: none;
+}
+
+.plan-tab.is-active, .carga-filter-btn.is-active {
+  background-color: rgba(99, 220, 255, 0.18);
+  border-color: #63DCFF;
+  color: #EDF7FF;
+  font-weight: 600;
+}
+
+.konva-stage-box {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: clamp(280px, 48vh, 560px);
+}
+
+.equip-legend-item {
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.equip-legend-item:hover, .equip-legend-item.is-selected {
+  background-color: rgba(99, 220, 255, 0.14);
+  border-color: #63DCFF;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-stage-in,
-  .animate-card-stagger {
-    animation: none !important;
-  }
+  .animate-stage-in { animation: none !important; }
 }

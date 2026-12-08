@@ -1,25 +1,8 @@
 (function () {
-  var PILLARS = [
+var PILLARS = [
     {
-      id: 'planejamento', index: '01', title: 'Planejamento',
-      centerAngle: 198, zoomX: 210, zoomY: 68, accent: '#F59E0B',
-      lead: 'Plano piloto integrando Alimentos e Eletrotécnica com levantamento técnico e projeto CAD.',
-      cards: []
-    },
-    {
-      id: 'colaboracao', index: '02', title: 'Colaboração',
-      centerAngle: -18, zoomX: -210, zoomY: 68, accent: '#1D4ED8',
-      lead: 'Sinergia entre frentes técnicas para resolver demandas reais em equipe.',
-      cards: [
-        { title: 'Células Multidisciplinares', subtitle: 'Estrutura da Escuderia', body: 'Integração diária entre estudantes, instrutores e mentores técnicos em torno de entregas compartilhadas.' },
-        { title: 'Comunicação Técnica', subtitle: 'Alinhamento de Projeto', body: 'Protocolos claros de levantamento de requisitos entre áreas demandantes e solucionadoras.' },
-        { title: 'Documentação Aberta', subtitle: 'Base de Conhecimento', body: 'Registro padronizado de desenhos CAD, esquemas elétricos e lições aprendidas.' },
-        { title: 'Cultura de Apoio', subtitle: 'Responsabilidade Coletiva', body: 'Cada curso domina sua especialidade e apoia as demais frentes nos momentos críticos.' }
-      ]
-    },
-    {
-      id: 'integracao', index: '03', title: 'Integração',
-      centerAngle: 54, zoomX: -130, zoomY: -178, accent: '#16A34A',
+      id: 'integracao', index: '01', title: 'Integração',
+      centerAngle: -90, zoomX: 0, zoomY: 220, accent: '#16A34A',
       lead: 'Conexão planejada entre cursos técnicos que compartilham objetivos, demandas e resultados.',
       cards: [
         { title: 'Alimentos + Eletrotécnica', subtitle: 'Piloto Validado', body: 'Levantamento de cargas e projeto elétrico desenvolvido sob medida para o laboratório de produção.' },
@@ -29,8 +12,14 @@
       ]
     },
     {
-      id: 'inovacao', index: '04', title: 'Inovação',
-      centerAngle: 126, zoomX: 130, zoomY: -178, accent: '#DC2626',
+      id: 'planejamento', index: '02', title: 'Planejamento',
+      centerAngle: -18, zoomX: -210, zoomY: 68, accent: '#F59E0B',
+      lead: 'Plano piloto integrando Alimentos e Eletrotécnica com levantamento técnico e projeto CAD.',
+      cards: []
+    },
+    {
+      id: 'inovacao', index: '03', title: 'Inovação',
+      centerAngle: 54, zoomX: -130, zoomY: -178, accent: '#DC2626',
       lead: 'Prototipagem técnica, simulações digitais e soluções aplicadas às demandas reais da indústria.',
       cards: [
         { title: 'Prototipagem Documental', subtitle: 'CAD & Engenharia', body: 'Representação técnica completa pronta para análise, validação e implantação.' },
@@ -40,8 +29,19 @@
       ]
     },
     {
+      id: 'colaboracao', index: '04', title: 'Colaboração',
+      centerAngle: 126, zoomX: 130, zoomY: -178, accent: '#1D4ED8',
+      lead: 'Sinergia entre frentes técnicas para resolver demandas reais em equipe.',
+      cards: [
+        { title: 'Células Multidisciplinares', subtitle: 'Estrutura da Escuderia', body: 'Integração diária entre estudantes, instrutores e mentores técnicos em torno de entregas compartilhadas.' },
+        { title: 'Comunicação Técnica', subtitle: 'Alinhamento de Projeto', body: 'Protocolos claros de levantamento de requisitos entre áreas demandantes e solucionadoras.' },
+        { title: 'Documentação Aberta', subtitle: 'Base de Conhecimento', body: 'Registro padronizado de desenhos CAD, esquemas elétricos e lições aprendidas.' },
+        { title: 'Cultura de Apoio', subtitle: 'Responsabilidade Coletiva', body: 'Cada curso domina sua especialidade e apoia as demais frentes nos momentos críticos.' }
+      ]
+    },
+    {
       id: 'resultado', index: '05', title: 'Resultados',
-      centerAngle: -90, zoomX: 0, zoomY: 220, accent: '#0B2D6B',
+      centerAngle: 198, zoomX: 210, zoomY: 68, accent: '#0B2D6B',
       lead: 'Entregas técnicas concretas, visão sistêmica dos estudantes e metodologia validada.',
       cards: [
         { title: 'Entrega Técnica Concreta', subtitle: 'Entrega 05', body: 'Levantamento técnico, quadro de cargas e planta CAD originados de uma demanda real.' },
@@ -51,12 +51,13 @@
       ]
     }
   ];
-
   // Rotas das páginas dedicadas (adicione as próximas conforme for criando em pages/)
   var ROUTES = {
     planejamento: 'pages/planejamento.html',
     colaboracao: 'pages/colaboracao.html',
-    resultado: 'pages/resultados.html'
+    resultado: 'pages/resultados.html',
+    integracao:'pages/integracao.html',
+    inovacao: 'pages/inovacao.html'
   };
 
   var SVG_NS = 'http://www.w3.org/2000/svg';

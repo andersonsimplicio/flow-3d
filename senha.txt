@@ -1,0 +1,18 @@
+senha Roteador : Admin@123!
+
+TP_LIN1563
+senha wifi:72324837
+
+
+https://192.168.0.100:8081 {
+    root * /home/anderson/workspace/Apresentacao-Senai
+    encode zstd gzip
+
+    # Cabeçalhos para entrega rápida de CSV, JS, CSS e imagens na rede local
+    @static {
+        path *.js *.css *.png *.jpg *.svg *.csv
+    }
+    header @static Cache-Control "public, max-age=3600"
+
+    file_server
+}
