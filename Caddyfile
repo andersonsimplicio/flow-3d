@@ -4,5 +4,12 @@
 
 https://192.168.0.103:8443 {
     tls internal
+    root * /home/anderson/workspace/flow-3D
+    file_server
+}
+
+https://192.168.0.103:8444 {
+    tls internal
+    root * /home/anderson/workspace/LabAlimentos3D
     file_server
 }
