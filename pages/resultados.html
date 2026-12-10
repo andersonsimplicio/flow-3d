@@ -56,7 +56,7 @@
           <span>Voltar ao disco</span>
         </a>
 
-        <button id="btn-fullscreen" type="button" aria-label="Alternar tela cheia" title="Tela cheia (F)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+        <button id="btn-fullscreen" type="button" aria-label="Alternar tela cheia" title="Tela cheia (F)" style="touch-action: manipulation;" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
         </button>
       </div>
@@ -71,55 +71,14 @@
             Cursos Piloto: Eletrotécnica, Alimentos, Confeitaria Noite e Panificação · Comparativo Antes vs. Depois (%)
           </p>
         </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <label for="filter-curso" class="font-mono text-label-sm text-dark-primary uppercase">Filtrar Curso:</label>
-          <select id="filter-curso" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md px-3 py-1.5 font-body text-label-lg text-dark-on-surface focus:border-dark-primary focus:outline-none">
-            <option value="ALL">Todos os 4 Cursos Piloto</option>
-            <option value="Eletrotécnica">Eletrotécnica</option>
-            <option value="Alimentos">Alimentos</option>
-            <option value="Confeitaria Noite">Confeitaria Noite</option>
-            <option value="Panificação">Panificação</option>
-          </select>
-        </div>
       </section>
 
-      <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
-        <article class="bg-dark-surface-container/95 border-l-4 border-dark-primary border-t border-r border-b border-dark-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-4 min-w-0">
-          <div class="flex flex-col gap-0.5 min-w-0">
-            <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Integração entre Cursos</span>
-            <strong id="kpi-integracao" class="font-headline text-headline-md text-dark-primary tabular-nums">3,39 → 3,95</strong>
-            <span id="kpi-integracao-sub" class="font-body text-label-sm text-dark-tertiary">+16,4% de avanço na média (escala de 1 a 5)</span>
-          </div>
-          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-dark-primary/15 border border-dark-primary/40 font-mono text-label-sm text-dark-primary shrink-0">Antes → Depois</span>
-        </article>
-
-        <article class="bg-dark-surface-container/95 border-l-4 border-dark-tertiary border-t border-r border-b border-dark-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-4 min-w-0">
-          <div class="flex flex-col gap-0.5 min-w-0">
-            <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Satisfação Geral com o Piloto</span>
-            <strong id="kpi-satisfacao" class="font-headline text-headline-md text-dark-tertiary tabular-nums">74,5%</strong>
-            <span id="kpi-satisfacao-sub" class="font-body text-label-sm text-dark-on-surface-variant">Avaliaram a experiência com nota 4 ou 5 (Média 4,04)</span>
-          </div>
-          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-dark-tertiary/15 border border-dark-tertiary/40 font-mono text-label-sm text-dark-tertiary shrink-0">Aprovação</span>
-        </article>
-      </section>
-
-      <section class="grid grid-cols-1 lg:grid-cols-2 gap-3 min-w-0">
-        <article data-chart-key="c1" role="button" tabindex="0" aria-label="Ampliar gráfico 1: Satisfação Geral com a Experiência" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
+       <section class="grid grid-cols-1 lg:grid-cols-2 gap-3 min-w-0">
+        <!-- 1º Gráfico: Percepção dos Alunos (Antes vs. Depois) -->
+        <article data-chart-key="c2" role="button" tabindex="0" aria-label="Ampliar gráfico 1: Percepção de Integração Antes vs Depois" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">1. Satisfação Geral com a Experiência</h2>
-              <p id="desc-c1" class="font-body text-label-sm text-dark-on-surface-variant">Distribuição das notas dadas pelos alunos após participarem do projeto.</p>
-            </div>
-            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary shrink-0">Ampliar</span>
-          </div>
-          <div id="chart-satisfacao-pizza" class="chart-box"></div>
-        </article>
-
-        <article data-chart-key="c2" role="button" tabindex="0" aria-label="Ampliar gráfico 2: Percepção de Integração Antes vs Depois" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">2. Percepção de Integração: Antes vs. Depois</h2>
+              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">1. Percepção de Integração: Antes vs. Depois</h2>
               <p id="desc-c2" class="font-body text-label-sm text-dark-on-surface-variant">Comparação direta entre o início e o encerramento do projeto integrado.</p>
             </div>
             <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary shrink-0">Ampliar</span>
@@ -127,6 +86,19 @@
           <div id="chart-integracao-barras" class="chart-box"></div>
         </article>
 
+        <!-- 2º Gráfico -->
+        <article data-chart-key="c1" role="button" tabindex="0" aria-label="Ampliar gráfico 2: Satisfação Geral com a Experiência" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-dark-on-surface leading-snug">2. Satisfação Geral com a Experiência</h2>
+              <p id="desc-c1" class="font-body text-label-sm text-dark-on-surface-variant">Distribuição das notas dadas pelos alunos após participarem do projeto.</p>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary shrink-0">Ampliar</span>
+          </div>
+          <div id="chart-satisfacao-pizza" class="chart-box"></div>
+        </article>
+
+        <!-- 3º Gráfico -->
         <article data-chart-key="c3" role="button" tabindex="0" aria-label="Ampliar gráfico 3: Habilidades Desenvolvidas na Prática" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
@@ -138,6 +110,7 @@
           <div id="chart-habilidades-barras" class="chart-box"></div>
         </article>
 
+        <!-- 4º Gráfico -->
         <article data-chart-key="c4" role="button" tabindex="0" aria-label="Ampliar gráfico 4: Principais Desafios Relatados" class="chart-trigger-card min-w-0 overflow-hidden bg-dark-surface-container/95 border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
