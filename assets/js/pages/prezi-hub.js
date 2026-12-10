@@ -1,25 +1,19 @@
 (function () {
 var PILLARS = [
     {
-      id: 'integracao', index: '01', title: 'Integração',
-      centerAngle: -90, zoomX: 0, zoomY: 220, accent: '#16A34A',
-      lead: 'Conexão planejada entre cursos técnicos que compartilham objetivos, demandas e resultados.',
+      id: 'colaboracao', index: '01', title: 'Colaboração',
+      centerAngle: -90, zoomX: 0, zoomY: 220, accent: '#1D4ED8',
+      lead: 'Sinergia entre frentes técnicas para resolver demandas reais em equipe.',
       cards: [
-        { title: 'Alimentos + Eletrotécnica', subtitle: 'Piloto Validado', body: 'Levantamento de cargas e projeto elétrico desenvolvido sob medida para o laboratório de produção.' },
-        { title: 'Eletromecânica & Química', subtitle: 'Expansão de Setores', body: 'Estudos de manutenção industrial e controle analítico de processos integrados à planta.' },
-        { title: 'Jogos Digitais', subtitle: 'Simulação & Capacitação', body: 'Desenvolvimento de simuladores digitais para treinamento operacional de novos colaboradores.' },
-        { title: 'Escola Integradora', subtitle: 'Metodologia SENAI', body: 'Transformar cursos que compartilham uma instituição em setores que entregam resultados juntos.' }
+        { title: 'Células Multidisciplinares', subtitle: 'Estrutura da Escuderia', body: 'Integração diária entre estudantes, instrutores e mentores técnicos em torno de entregas compartilhadas.' },
+        { title: 'Comunicação Técnica', subtitle: 'Alinhamento de Projeto', body: 'Protocolos claros de levantamento de requisitos entre áreas demandantes e solucionadoras.' },
+        { title: 'Documentação Aberta', subtitle: 'Base de Conhecimento', body: 'Registro padronizado de desenhos CAD, esquemas elétricos e lições aprendidas.' },
+        { title: 'Cultura de Apoio', subtitle: 'Responsabilidade Coletiva', body: 'Cada curso domina sua especialidade e apoia as demais frentes nos momentos críticos.' }
       ]
     },
     {
-      id: 'planejamento', index: '02', title: 'Planejamento',
-      centerAngle: -18, zoomX: -210, zoomY: 68, accent: '#F59E0B',
-      lead: 'Plano piloto integrando Alimentos e Eletrotécnica com levantamento técnico e projeto CAD.',
-      cards: []
-    },
-    {
-      id: 'inovacao', index: '03', title: 'Inovação',
-      centerAngle: 54, zoomX: -130, zoomY: -178, accent: '#DC2626',
+      id: 'inovacao', index: '02', title: 'Inovação',
+      centerAngle: -18, zoomX: -210, zoomY: 68, accent: '#DC2626',
       lead: 'Prototipagem técnica, simulações digitais e soluções aplicadas às demandas reais da indústria.',
       cards: [
         { title: 'Prototipagem Documental', subtitle: 'CAD & Engenharia', body: 'Representação técnica completa pronta para análise, validação e implantação.' },
@@ -29,15 +23,21 @@ var PILLARS = [
       ]
     },
     {
-      id: 'colaboracao', index: '04', title: 'Colaboração',
-      centerAngle: 126, zoomX: 130, zoomY: -178, accent: '#1D4ED8',
-      lead: 'Sinergia entre frentes técnicas para resolver demandas reais em equipe.',
+      id: 'integracao', index: '03', title: 'Integração',
+      centerAngle: 54, zoomX: -130, zoomY: -178, accent: '#16A34A',
+      lead: 'Conexão planejada entre cursos técnicos que compartilham objetivos, demandas e resultados.',
       cards: [
-        { title: 'Células Multidisciplinares', subtitle: 'Estrutura da Escuderia', body: 'Integração diária entre estudantes, instrutores e mentores técnicos em torno de entregas compartilhadas.' },
-        { title: 'Comunicação Técnica', subtitle: 'Alinhamento de Projeto', body: 'Protocolos claros de levantamento de requisitos entre áreas demandantes e solucionadoras.' },
-        { title: 'Documentação Aberta', subtitle: 'Base de Conhecimento', body: 'Registro padronizado de desenhos CAD, esquemas elétricos e lições aprendidas.' },
-        { title: 'Cultura de Apoio', subtitle: 'Responsabilidade Coletiva', body: 'Cada curso domina sua especialidade e apoia as demais frentes nos momentos críticos.' }
+        { title: 'Alimentos + Eletrotécnica', subtitle: 'Piloto Validado', body: 'Levantamento de cargas e projeto elétrico desenvolvido sob medida para o laboratório de produção.' },
+        { title: 'Eletromecânica & Química', subtitle: 'Expansão de Setores', body: 'Estudos de manutenção industrial e controle analítico de processos integrados à planta.' },
+        { title: 'Jogos Digitais', subtitle: 'Simulação & Capacitação', body: 'Desenvolvimento de simuladores digitais para treinamento operacional de novos colaboradores.' },
+        { title: 'Escola Integradora', subtitle: 'Metodologia SENAI', body: 'Transformar cursos que compartilham uma instituição em setores que entregam resultados juntos.' }
       ]
+    },
+    {
+      id: 'planejamento', index: '04', title: 'Planejamento',
+      centerAngle: 126, zoomX: 130, zoomY: -178, accent: '#F59E0B',
+      lead: 'Plano piloto integrando Alimentos e Eletrotécnica com levantamento técnico e projeto CAD.',
+      cards: []
     },
     {
       id: 'resultado', index: '05', title: 'Resultados',
@@ -272,21 +272,38 @@ var PILLARS = [
     detailStage.classList.remove('hidden');
   }
 
-  function resetToHub(clickX, clickY) {
-    if (activePillarId && window.triggerGlobalFx) {
-      window.triggerGlobalFx(clickX, clickY, '#63DCFF', false);
+function setClass(el, action, className) {
+  if (!el || !el.classList || !className) return;
+  if (action === 'add') el.classList.add(className);
+  else if (action === 'remove') el.classList.remove(className);
+  else if (action === 'toggle') el.classList.toggle(className);
+}
+
+function resetToHub() {
+  try {
+    var hubOverlay = document.getElementById('prezi-hub-overlay') || document.querySelector('[data-prezi-hub]');
+    var activeStage = document.querySelector('.prezi-stage.is-active, .prezi-slide.is-active, [data-stage].is-active');
+    var allStages = document.querySelectorAll('.prezi-stage, .prezi-slide, [data-stage]');
+    var backBtn = document.getElementById('btn-back-to-hub') || document.querySelector('[data-action="reset-hub"]');
+
+    setClass(hubOverlay, 'remove', 'hidden');
+    setClass(hubOverlay, 'remove', 'is-hidden');
+    setClass(hubOverlay, 'add', 'is-active');
+
+    setClass(activeStage, 'remove', 'is-active');
+    setClass(activeStage, 'add', 'hidden');
+
+    if (allStages && allStages.length) {
+      Array.prototype.forEach.call(allStages, function (stage) {
+        setClass(stage, 'remove', 'is-active');
+      });
     }
-    activePillarId = null;
-    preziWorld.style.transform = 'perspective(1200px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)';
-    preziWorld.style.opacity = '1';
-    if (bgAura) bgAura.style.background = 'radial-gradient(circle at 50% 22%, rgba(47, 192, 255, 0.16), transparent 52%)';
-    detailStage.classList.add('hidden');
-    breadcrumbCurrent.textContent = 'Disco Central';
-    btnResetHub.classList.add('hidden');
-    btnResetHub.classList.remove('inline-flex');
-    dockNav.classList.remove('hidden');
-    footerHint.textContent = 'Clique em um setor do disco · Teclas 1–5';
+
+    setClass(backBtn, 'remove', 'is-active');
+  } catch (err) {
+    console.warn('Aviso ao regressar ao hub:', err);
   }
+}
 
   document.querySelectorAll('.pillar-pill').forEach(function (pill) {
     pill.addEventListener('click', function (e) {

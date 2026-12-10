@@ -1,81 +1,12 @@
 @keyframes stageEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes cycleDashSpin {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -120;
-  }
-}
-
-@keyframes nodePulseRing {
-  0% {
-    opacity: 0.7;
-    transform: scale(0.96);
-  }
-  70% {
-    opacity: 0;
-    transform: scale(1.12);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.12);
-  }
+  0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .animate-stage-in {
-  animation: stageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stageEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.cycle-track-anim {
-  stroke-dasharray: 10 8;
-  animation: cycleDashSpin 14s linear infinite;
-}
-
-.cycle-node-group {
-  cursor: pointer;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease-out;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.cycle-node-group:hover,
-.cycle-node-group:focus-visible {
-  filter: drop-shadow(0 0 16px rgba(99, 220, 255, 0.45));
-  outline: none;
-}
-
-.cycle-node-group.is-active .cycle-node-box {
-  fill: #173556;
-  stroke: #FF8A1C;
-  stroke-width: 2.5;
-}
-
-.cycle-node-group.is-active .cycle-node-num {
-  fill: #FF8A1C;
-}
-
-.indicator-card {
-  transition: transform 180ms ease-out, border-color 180ms ease-out, background-color 180ms ease-out;
-}
-
-.indicator-card:hover {
-  transform: translateY(-2px);
-  border-color: #63DCFF;
-  background-color: #173556;
-}
-
-/* Camada do disco ampliado ao fundo com a logo da escuderia (foco em Colaboração) */
 .bg-disc-backdrop {
   position: fixed;
   inset: 0;
@@ -85,37 +16,147 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  opacity: 0.09;
-  /*filter: blur(7px) saturate(0.55) contrast(0.85);*/
+  opacity: 0.08;
 }
 
 .bg-disc-rig {
   width: clamp(540px, 85vh, 1100px);
   height: clamp(540px, 85vh, 1100px);
-  transform: perspective(1200px) translate3d(-210px, 68px, 140px) rotateX(2deg) rotateY(6.3deg) scale(2.15);
+  transform: perspective(1200px) translate3d(0px, 180px, 140px) rotateX(-6.6deg) rotateY(0deg) scale(2.05);
   transform-origin: center center;
 }
 
-.bg-disc-wedge-label {
-  paint-order: stroke fill;
-  stroke: rgba(3, 10, 22, 0.85);
-  stroke-width: 3px;
-  stroke-linejoin: round;
+.colab-hero-card {
+  box-shadow: 0 24px 60px rgba(2, 9, 20, 0.72), inset 0 0 0 1px rgba(99, 220, 255, 0.14);
 }
 
-.bg-disc-wedge-index {
-  paint-order: stroke fill;
-  stroke: rgba(3, 10, 22, 0.85);
-  stroke-width: 2px;
-  stroke-linejoin: round;
+.colab-diagram-stage {
+  height: clamp(360px, 54vh, 520px);
 }
 
+.colab-watermark-logo {
+  position: absolute;
+  width: min(56%, 340px);
+  height: min(56%, 340px);
+  object-fit: contain;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.colab-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.colab-center-hub {
+  position: relative;
+  z-index: 5;
+  width: clamp(114px, 15.5vw, 152px);
+  height: clamp(114px, 15.5vw, 152px);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 45%, rgba(16, 42, 72, 0.96) 0%, rgba(7, 20, 38, 0.98) 80%);
+  border: 2px solid #63DCFF;
+  box-shadow: 0 0 28px rgba(99, 220, 255, 0.24), inset 0 0 18px rgba(99, 220, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.colab-center-hub:hover,
+.colab-center-hub:focus-visible {
+  transform: scale(1.04);
+  box-shadow: 0 0 38px rgba(99, 220, 255, 0.4);
+  outline: none;
+}
+
+.colab-nodes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+}
+
+.colab-orbit-node {
+  position: absolute;
+  left: var(--nx, 50%);
+  top: var(--ny, 50%);
+  transform: translate(-50%, -50%);
+  width: clamp(114px, 16.5vw, 154px);
+  min-height: clamp(64px, 9vh, 80px);
+  border-radius: 14px;
+  background: rgba(8, 22, 41, 0.94);
+  border: 1.8px solid rgba(99, 220, 255, 0.45);
+  padding: 0.5rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.12rem;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.colab-orbit-node:hover,
+.colab-orbit-node:focus-visible {
+  transform: translate(-50%, -50%) scale(1.04);
+  border-color: #63DCFF;
+  outline: none;
+}
+
+.colab-orbit-node.is-active {
+  border-color: #FF8A1C;
+  background: rgba(14, 34, 62, 0.98);
+  box-shadow: 0 0 22px rgba(255, 138, 28, 0.28);
+}
+
+.colab-orbit-node .node-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(0.75rem, 0.95vw, 1rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.colab-orbit-node.is-active .node-num {
+  color: #FF8A1C;
+}
+
+.colab-orbit-node:not(.is-active) .node-num {
+  color: #F59E0B;
+}
+
+.colab-orbit-node .node-title {
+  font-size: clamp(0.74rem, 0.9vw, 0.94rem);
+  font-weight: 700;
+  color: #EDF7FF;
+  line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+  .colab-diagram-stage {
+    height: 410px;
+  }
+
+  .colab-orbit-node {
+    width: 104px;
+    min-height: 60px;
+    padding: 0.4rem 0.45rem;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .animate-stage-in,
-  .cycle-track-anim,
-  .cycle-node-group,
-  .indicator-card {
+  .colab-center-hub,
+  .colab-orbit-node {
     animation: none !important;
     transition: none !important;
   }

@@ -10,54 +10,42 @@
   var PIECES = [
     {
       index: '01',
-      title: 'INTEGRAÇÃO',
+      title: 'COLABORAÇÃO',
       centerAngle: -90,
-      accent: '#2DD4BF',
+      accent: '#1D4ED8',
       tx: 0,
       ty: -135,
-      tz: 42,
-      rx: 18,
-      ry: 0,
-      rot: -5,
+      rot: -6,
       delay: '0s'
     },
     {
       index: '02',
-      title: 'PLANEJAMENTO',
+      title: 'INOVAÇÃO',
       centerAngle: -18,
-      accent: '#F59E0B',
+      accent: '#DC2626',
       tx: 132,
       ty: -44,
-      tz: 34,
-      rx: 8,
-      ry: -18,
-      rot: 6,
+      rot: 7,
       delay: '0.2s'
     },
     {
       index: '03',
-      title: 'INOVAÇÃO',
+      title: 'INTEGRAÇÃO',
       centerAngle: 54,
-      accent: '#EF4444',
+      accent: '#16A34A',
       tx: 84,
       ty: 115,
-      tz: 28,
-      rx: -14,
-      ry: -12,
-      rot: -6,
+      rot: -7,
       delay: '0.4s'
     },
     {
       index: '04',
-      title: 'COLABORAÇÃO',
+      title: 'PLANEJAMENTO',
       centerAngle: 126,
-      accent: '#3B82F6',
+      accent: '#F59E0B',
       tx: -84,
       ty: 115,
-      tz: 28,
-      rx: -14,
-      ry: 12,
-      rot: 6,
+      rot: 7,
       delay: '0.3s'
     },
     {
@@ -67,10 +55,7 @@
       accent: '#63DCFF',
       tx: -132,
       ty: -44,
-      tz: 34,
-      rx: 8,
-      ry: 18,
-      rot: -6,
+      rot: -7,
       delay: '0.1s'
     }
   ];
@@ -107,6 +92,39 @@
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', 'Abertura Escola Técnica Integradora');
 
+    var particlesLayer = document.createElement('div');
+    particlesLayer.className = 'intro-particles-layer';
+    particlesLayer.setAttribute('aria-hidden', 'true');
+
+    var pColors = ['#63DCFF', '#2DD4BF', '#F59E0B', '#EDF7FF', '#3B82F6'];
+    var particleCount = 36;
+
+    for (var pIdx = 0; pIdx < particleCount; pIdx++) {
+      var dot = document.createElement('span');
+      dot.className = 'intro-particle';
+
+      var angle = (pIdx / particleCount) * Math.PI * 2 + (pIdx % 3) * 0.18;
+      var radius = 175 + ((pIdx * 37) % 240);
+      var px = Math.round(Math.cos(angle) * radius);
+      var py = Math.round(Math.sin(angle) * radius * 0.72);
+      var size = 4 + (pIdx % 5) * 2;
+      var dur = (3.2 + (pIdx % 6) * 0.55).toFixed(2) + 's';
+      var delay = ((pIdx % 8) * -0.45).toFixed(2) + 's';
+      var alpha = (0.45 + (pIdx % 4) * 0.14).toFixed(2);
+
+      dot.style.setProperty('--px', px + 'px');
+      dot.style.setProperty('--py', py + 'px');
+      dot.style.setProperty('--p-size', size + 'px');
+      dot.style.setProperty('--p-color', pColors[pIdx % pColors.length]);
+      dot.style.setProperty('--p-dur', dur);
+      dot.style.setProperty('--p-delay', delay);
+      dot.style.setProperty('--p-alpha', alpha);
+
+      particlesLayer.appendChild(dot);
+    }
+
+    overlay.appendChild(particlesLayer);
+
     var stageWrap = document.createElement('div');
     stageWrap.className = 'intro-stage-wrap';
 
@@ -115,7 +133,6 @@
     svg.setAttribute('viewBox', '0 0 640 640');
     svg.setAttribute('class', 'intro-svg');
 
-    // Gradiente de iluminação para dar relevo à superfície da fatia
     var defs = document.createElementNS(NS, 'defs');
     var bevelGrad = document.createElementNS(NS, 'linearGradient');
     bevelGrad.setAttribute('id', 'wedge3dSurface');
@@ -172,26 +189,18 @@
       g.setAttribute('class', 'intro-wedge-group');
       g.style.setProperty('--tx', piece.tx + 'px');
       g.style.setProperty('--ty', piece.ty + 'px');
-      g.style.setProperty('--tz', (piece.tz || 32) + 'px');
-      g.style.setProperty('--rx', (piece.rx || 0) + 'deg');
-      g.style.setProperty('--ry', (piece.ry || 0) + 'deg');
       g.style.setProperty('--rot', piece.rot + 'deg');
       g.style.setProperty('--float-delay', piece.delay);
-      g.style.transform =
-        'translate3d(' + piece.tx + 'px, ' + piece.ty + 'px, ' + (piece.tz || 32) + 'px) ' +
-        'rotateX(' + (piece.rx || 0) + 'deg) rotateY(' + (piece.ry || 0) + 'deg) rotateZ(' + piece.rot + 'deg) scale(0.95)';
 
       var a1 = piece.centerAngle - halfAngle;
       var a2 = piece.centerAngle + halfAngle;
 
-      // Camada inferior deslocada para simular espessura da peça
       var basePath = document.createElementNS(NS, 'path');
       basePath.setAttribute('d', buildWedgePath(cx + 3, cy + 5, rIn, rOut, a1, a2));
       basePath.setAttribute('fill', '#050E1A');
       basePath.setAttribute('opacity', '0.85');
       g.appendChild(basePath);
 
-      // Face principal com relevo
       var wedgePath = document.createElementNS(NS, 'path');
       wedgePath.setAttribute('d', buildWedgePath(cx, cy, rIn, rOut, a1, a2));
       wedgePath.setAttribute('fill', 'url(#wedge3dSurface)');
@@ -199,7 +208,6 @@
       wedgePath.setAttribute('stroke-width', '2.5');
       g.appendChild(wedgePath);
 
-      // Chanfro interno sutil
       var innerBevel = document.createElementNS(NS, 'path');
       innerBevel.setAttribute('d', buildWedgePath(cx, cy, rIn + 4, rOut - 4, a1 + 0.8, a2 - 0.8));
       innerBevel.setAttribute('fill', 'none');
@@ -292,7 +300,7 @@
 
       setTimeout(function () {
         overlay.classList.add('is-locking');
-      }, 980);
+      }, 1950);
 
       setTimeout(function () {
         overlay.classList.add('is-finished');
@@ -301,7 +309,7 @@
             overlay.parentNode.removeChild(overlay);
           }
         }, 520);
-      }, 1240);
+      }, 2350);
     }
 
     centerBtn.addEventListener('click', triggerAssembly);
