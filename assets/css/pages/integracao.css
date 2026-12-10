@@ -1,187 +1,255 @@
-@keyframes stageEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.integracao-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(9, 24, 43, 0.92);
+  border: 1px solid rgba(72, 123, 168, 0.45);
+  box-shadow: 0 14px 34px rgba(2, 8, 18, 0.55);
+  transition: border-color 180ms ease, transform 180ms ease;
 }
 
-.animate-stage-in {
-  animation: stageEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.integracao-card:hover {
+  border-color: rgba(99, 220, 255, 0.75);
 }
 
-.bg-disc-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
+.integracao-card-esq {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.integracao-card-dir {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.integracao-center-panel {
+  position: relative;
+  background: rgba(7, 21, 38, 0.88);
+  border: 1px dashed rgba(99, 220, 255, 0.45);
+  overflow: hidden;
+}
+
+.integracao-center-panel::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(99, 220, 255, 0.14) 70deg,
+    transparent 140deg,
+    rgba(255, 138, 28, 0.11) 220deg,
+    transparent 360deg
+  );
+  animation: fluxo-girar 14s linear infinite;
   pointer-events: none;
+}
+
+.integracao-center-panel > * {
+  position: relative;
+  z-index: 2;
+}
+
+.integracao-diagrama-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 540px;
+  display: block;
+}
+
+.integracao-hub-logo {
+  position: absolute;
+  top: 50.8%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.integracao-hub-badge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(99, 220, 255, 0.14);
+  border: 1px solid rgba(99, 220, 255, 0.5);
+  animation: pulso-integracao 2.4s ease-in-out infinite;
+}
+
+.integracao-logo-ring {
+  animation: respiro-hub 3.2s ease-in-out infinite;
+}
+
+.trilha-circuito {
+  opacity: 0.55;
+}
+
+.pulso-energia {
+  stroke-dasharray: 24 96;
+  animation: fluxo-trilha 3.2s linear infinite;
+}
+
+.pulso-energia-laranja {
+  stroke-dasharray: 22 104;
+  animation: fluxo-trilha-reverso 3.6s linear infinite;
+}
+
+.engrenagem-horaria {
+  animation: girar-sentido-horario 18s linear infinite;
+}
+
+.engrenagem-antihoraria {
+  animation: girar-sentido-antihorario 24s linear infinite;
+}
+
+.integracao-photo-box {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 34vh, 360px);
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  opacity: 0.08;
 }
 
-.bg-disc-rig {
-  width: clamp(540px, 85vh, 1100px);
-  height: clamp(540px, 85vh, 1100px);
-  transform: perspective(1200px) translate3d(0px, 180px, 140px) rotateX(-6.6deg) rotateY(0deg) scale(2.05);
-  transform-origin: center center;
+.integracao-mini-photo {
+  width: 116px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-/* Abas superiores */
-.pilot-tab {
-  background-color: rgba(15, 34, 57, 0.85);
-  border-color: rgba(72, 123, 168, 0.45);
+.integracao-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.integracao-photo-fallback,
+.integracao-mini-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 54px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 11px;
+  color: #63DCFF;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 35, 59, 0.8),
+    rgba(15, 35, 59, 0.8) 10px,
+    rgba(9, 24, 43, 0.95) 10px,
+    rgba(9, 24, 43, 0.95) 20px
+  );
+}
+
+.integracao-photo-fallback small {
+  font-size: 10px;
   color: #A9BFD4;
-  cursor: pointer;
+  word-break: break-all;
 }
 
-.pilot-tab:hover,
-.pilot-tab:focus-visible {
-  border-color: #63DCFF;
-  color: #EDF7FF;
-  outline: none;
+#bg-disc-layer,
+.bg-disc-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  opacity: 0.22;
+  pointer-events: none;
 }
 
-.pilot-tab.is-active {
-  background-color: rgba(99, 220, 255, 0.16);
-  border-color: #63DCFF;
-  color: #EDF7FF;
+main {
+  position: relative !important;
+  z-index: 10 !important;
 }
 
-/* Destaque da etapa selecionada na barra inferior */
-.step-card.is-highlighted {
-  border-color: #63DCFF;
-  box-shadow: 0 0 0 1px rgba(99, 220, 255, 0.25);
+header,
+footer {
+  position: relative !important;
+  z-index: 20 !important;
 }
 
-/* Fluxo de energia animado entre os cursos */
-.energy-track {
-  stroke: rgba(99, 220, 255, 0.22);
-  stroke-width: 2;
-  stroke-dasharray: 4 6;
-}
-
-.energy-pulse-fwd {
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-dasharray: 18 142;
-  animation: flowForward 2.2s linear infinite;
-}
-
-.energy-pulse-rev {
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 14 146;
-  animation: flowReverse 2.6s linear infinite;
-}
-
-.energy-ring {
-  transform-origin: 80px 90px;
-  animation: pulseRing 2s ease-out infinite;
-}
-
-@keyframes flowForward {
-  0% {
-    stroke-dashoffset: 160;
+@keyframes fluxo-girar {
+  from {
+    transform: rotate(0deg);
   }
-  100% {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fluxo-trilha {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes flowReverse {
-  0% {
+@keyframes fluxo-trilha-reverso {
+  from {
     stroke-dashoffset: 0;
   }
-  100% {
-    stroke-dashoffset: 160;
+  to {
+    stroke-dashoffset: 126;
   }
 }
 
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.9;
+@keyframes girar-sentido-horario {
+  from {
+    transform: rotate(0deg);
   }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-.bus-track {
-  stroke: rgba(99, 220, 255, 0.24);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-dasharray: 5 5;
-}
-
-.bus-pulse-fwd {
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 22 188;
-  animation: busFlowForward 2.1s linear infinite;
-}
-
-.bus-pulse-rev {
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 18 192;
-  animation: busFlowReverse 2.5s linear infinite;
-}
-
-.energy-ring {
-  transform-origin: 80px 90px;
-  animation: pulseRing 2s ease-out infinite;
-}
-
-@keyframes busFlowForward {
-  0% {
-    stroke-dashoffset: 210;
-  }
-  100% {
-    stroke-dashoffset: 0;
+  to {
+    transform: rotate(360deg);
   }
 }
 
-@keyframes busFlowReverse {
-  0% {
-    stroke-dashoffset: 0;
+@keyframes girar-sentido-antihorario {
+  from {
+    transform: rotate(360deg);
   }
-  100% {
-    stroke-dashoffset: 210;
+  to {
+    transform: rotate(0deg);
   }
 }
 
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.92);
-    opacity: 0.9;
+@keyframes pulso-integracao {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(99, 220, 255, 0.35);
   }
-  100% {
-    transform: scale(1.32);
-    opacity: 0;
+  50% {
+    box-shadow: 0 0 14px 2px rgba(99, 220, 255, 0.28);
+  }
+}
+
+@keyframes respiro-hub {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 18px rgba(99, 220, 255, 0.22);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+    box-shadow: 0 0 28px rgba(99, 220, 255, 0.38);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bus-pulse-fwd,
-  .bus-pulse-rev,
-  .energy-ring {
-    animation: none !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-stage-in,
-  .energy-pulse-fwd,
-  .energy-pulse-rev,
-  .energy-ring {
+  .integracao-center-panel::before,
+  .integracao-hub-badge,
+  .integracao-logo-ring,
+  .pulso-energia,
+  .pulso-energia-laranja,
+  .engrenagem-horaria,
+  .engrenagem-antihoraria {
     animation: none !important;
   }
 }

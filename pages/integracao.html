@@ -15,9 +15,11 @@
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary overflow-x-clip">
 
   <div class="relative min-h-screen w-full max-w-full overflow-x-clip flex flex-col justify-between bg-dark-surface">
+    <!-- Fundo radial e partículas Three.js -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0" style="background: radial-gradient(circle at 22% 20%, rgba(99, 220, 255, 0.14), transparent 52%), radial-gradient(circle at 80% 78%, rgba(255, 138, 28, 0.11), transparent 48%);"></div>
     <canvas id="three-bg-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full"></canvas>
 
+    <!-- Disco de fundo decorativo -->
     <div id="bg-disc-layer" class="bg-disc-backdrop" aria-hidden="true">
       <div class="bg-disc-rig relative flex items-center justify-center">
         <svg viewBox="0 0 640 640" class="w-full h-full overflow-visible select-none">
@@ -26,13 +28,14 @@
           <circle cx="320" cy="320" r="120" fill="#0B1C33" stroke="#63DCFF" stroke-width="3"></circle>
         </svg>
         <div class="absolute w-[33.5%] h-[33.5%] rounded-full bg-dark-surface-container-low flex items-center justify-center p-4">
-          <img src="../assets/img/logo.png" alt="" class="w-full h-full object-contain">
+          <img src="../assets/img/logo.png" alt="Logo Escuderia Full Tech" class="w-full h-full object-contain">
         </div>
       </div>
     </div>
 
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 opacity-20" style="background-image: radial-gradient(#325D84 1px, transparent 1px); background-size: 28px 28px;"></div>
 
+    <!-- Cabeçalho Superior -->
     <header class="relative z-30 w-full px-4 md:px-6 py-2.5 flex items-center justify-between gap-2 border-b border-dark-outline-variant bg-dark-surface-container-low/95">
       <div class="flex items-center gap-2.5 min-w-0">
         <span role="status" class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-dark-primary-container border border-dark-outline-variant text-dark-on-primary-container font-label text-label-sm tabular-nums shrink-0">SENAI</span>
@@ -60,115 +63,241 @@
       </div>
     </header>
 
-    <main id="piloto-integrado" class="relative z-10 flex-1 w-full max-w-[1800px] mx-auto px-4 md:px-6 2xl:px-10 py-4 flex flex-col justify-between gap-4 min-w-0 animate-stage-in">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 min-w-0">
-        <div class="space-y-1 min-w-0">
-          <span class="block font-mono uppercase tracking-wider text-dark-primary font-semibold integ-kicker truncate">03 · Integração · Escola Técnica Integradora (Entrega 05)</span>
-          <h1 class="font-headline text-dark-on-surface leading-tight integ-title">Plano Piloto</h1>
-        </div>
+    <!-- Conteúdo Principal -->
+    <main class="relative z-10 flex-1 w-full max-w-[1800px] mx-auto px-4 md:px-6 2xl:px-10 py-3.5 flex flex-col gap-3.5 min-w-0 animate-stage-in">
+      <section class="bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl px-4 py-3 min-w-0">
+        <span class="block font-mono text-label-sm text-dark-secondary uppercase tracking-wider truncate">03 · INTEGRAÇÃO · ESCOLA TÉCNICA INTEGRADORA</span>
+        <h1 class="font-headline text-headline-md text-dark-on-surface leading-tight">Integração Técnica — Alimentos &amp; Eletrotécnica</h1>
+      </section>
 
-        <div id="pilot-tabs" role="tablist" aria-label="Etapas do Plano Piloto" class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" role="tab" aria-selected="true" data-pilot-step="0" class="pilot-tab is-active px-4 py-2 rounded-full font-mono font-medium border transition-colors">1 · Plano Piloto</button>
-          <button type="button" role="tab" aria-selected="false" data-pilot-step="1" class="pilot-tab px-4 py-2 rounded-full font-mono font-medium border transition-colors">2 · Eletrotécnica</button>
-          <button type="button" role="tab" aria-selected="false" data-pilot-step="2" class="pilot-tab px-4 py-2 rounded-full font-mono font-medium border transition-colors">3 · CAD: Layout Equipamentos</button>
-        </div>
-      </div>
+      <!-- Grade Principal: Área Demandante (esq.), Centro Integrador, Área Solucionadora (dir.) -->
+      <section class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.95fr_1.15fr] gap-3.5 items-stretch flex-1 min-w-0">
 
-      <section class="grid grid-cols-1 lg:grid-cols-[1fr_190px_1fr] items-stretch gap-3 lg:gap-0 flex-1 min-w-0">
-        <article class="bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-5 lg:p-7 flex flex-col justify-between gap-4 min-w-0">
+        <!-- Coluna Esquerda: Área Demandante -->
+        <article class="integracao-card integracao-card-esq rounded-xl p-4 flex flex-col gap-3 min-w-0">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono uppercase tracking-wider text-dark-primary font-semibold integ-tag">
-              <span>Área Demandante</span>
-              <span>Alimentos</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-dark-primary uppercase font-semibold tracking-wider">Área Demandante</span>
+              <span class="font-mono text-xs text-dark-primary uppercase font-semibold">Alimentos</span>
             </div>
-            <h2 class="font-headline text-dark-on-surface integ-card-title">Técnico em Alimentos</h2>
-            <p class="font-body text-dark-on-surface-variant leading-relaxed integ-body">
+
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Técnico em Alimentos</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
               Conheceu o ambiente operacional, discutiu as necessidades produtivas, identificou os equipamentos e compreendeu que uma linha de produção depende de outros profissionais para funcionar.
             </p>
           </div>
 
-          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4">
-            <span class="block font-mono uppercase tracking-wider text-dark-primary font-semibold integ-box-label">Resultado da Integração</span>
-            <p class="font-body text-dark-on-surface mt-1 leading-snug integ-box-text">
-              Protótipo técnico-documental validado na Entrega 05, pronto para análise e implantação posterior.
-            </p>
+          <div class="integracao-photo-box rounded-xl overflow-hidden border border-dark-outline-variant bg-[#071526]">
+            <img id="foto-demandante" src="../assets/img/integracao/alimentos-laboratorio.jpg" alt="Equipe do curso Técnico em Alimentos no laboratório" class="integracao-photo">
           </div>
         </article>
 
-        <div class="energy-bridge flex lg:flex-col items-center justify-center py-2 lg:py-0 select-none shrink-0" aria-hidden="true">
-          <svg class="w-full h-16 lg:w-44 lg:h-56 overflow-visible" viewBox="0 0 160 180">
-            <defs>
-              <linearGradient id="energyBusTop" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#63DCFF" />
-                <stop offset="50%" stop-color="#2DD4BF" />
-                <stop offset="100%" stop-color="#FF8A1C" />
-              </linearGradient>
-              <linearGradient id="energyBusBot" x1="100%" y1="0%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#FF8A1C" />
-                <stop offset="50%" stop-color="#2DD4BF" />
-                <stop offset="100%" stop-color="#63DCFF" />
-              </linearGradient>
-            </defs>
-
-            <polyline class="bus-track" points="6,66 44,66 62,90 98,90 116,66 154,66" fill="none" />
-            <polyline class="bus-pulse-fwd" points="6,66 44,66 62,90 98,90 116,66 154,66" fill="none" stroke="url(#energyBusTop)" />
-
-            <polyline class="bus-track" points="154,114 116,114 98,90 62,90 44,114 6,114" fill="none" />
-            <polyline class="bus-pulse-rev" points="154,114 116,114 98,90 62,90 44,114 6,114" fill="none" stroke="url(#energyBusBot)" />
-
-            <circle cx="6" cy="66" r="3.5" fill="#63DCFF" />
-            <circle cx="6" cy="114" r="3.5" fill="#2DD4BF" />
-            <circle cx="154" cy="66" r="3.5" fill="#FF8A1C" />
-            <circle cx="154" cy="114" r="3.5" fill="#2DD4BF" />
-
-            <circle cx="80" cy="90" r="21" fill="#0B1C33" stroke="#63DCFF" stroke-width="2" />
-            <circle class="energy-ring" cx="80" cy="90" r="26" fill="none" stroke="#2DD4BF" stroke-width="1.5" />
-            <path d="M 82 77 L 72 91 L 79 91 L 77 103 L 88 89 L 81 89 Z" fill="#63DCFF" />
-          </svg>
-          <span class="font-mono uppercase tracking-widest text-dark-primary font-semibold mt-1 text-center integ-box-label">Fluxo Integrado</span>
-        </div>
-
-        <article class="bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-5 lg:p-7 flex flex-col justify-between gap-4 min-w-0">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono uppercase tracking-wider text-dark-secondary font-semibold integ-tag">
-              <span>Área Solucionadora</span>
-              <span>Eletrotécnica</span>
+        <!-- Coluna Central: União das Áreas Animada -->
+        <aside class="integracao-center-panel rounded-xl p-3 flex flex-col items-center justify-between text-center gap-2 min-w-0">
+          <!-- Cabeçalho técnico do painel -->
+          <div class="w-full flex flex-col items-center gap-1 pt-0.5">
+            <div class="integracao-hub-badge">
+              <span class="font-mono text-[11px] font-semibold text-dark-primary uppercase tracking-widest">Fluxo Integrado</span>
             </div>
-            <h2 class="font-headline text-dark-on-surface integ-card-title">Técnico em Eletrotécnica</h2>
-            <p class="font-body text-dark-on-surface-variant leading-relaxed integ-body">
+            <span class="font-mono text-[10px] text-dark-on-surface uppercase tracking-wider font-semibold">União das Áreas</span>
+            <span class="font-mono text-[9px] text-dark-on-surface-variant uppercase tracking-widest">Escola Técnica Integradora</span>
+          </div>
+
+          <!-- Diagrama SVG Animado de União Técnica -->
+          <div class="relative w-full flex-1 min-h-[340px] flex items-center justify-center">
+            <svg id="integracao-diagrama-svg" class="integracao-diagrama-svg" viewBox="0 0 460 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <filter id="uniao-glow" x="-35%" y="-35%" width="170%" height="170%">
+                  <feGaussianBlur stdDeviation="4" result="blur1"></feGaussianBlur>
+                  <feGaussianBlur stdDeviation="1.5" result="blur2"></feGaussianBlur>
+                  <feMerge>
+                    <feMergeNode in="blur1"></feMergeNode>
+                    <feMergeNode in="blur2"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                  </feMerge>
+                </filter>
+
+                <radialGradient id="hub-radial" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#13385C" stop-opacity="0.95"></stop>
+                  <stop offset="70%" stop-color="#091C31" stop-opacity="0.95"></stop>
+                  <stop offset="100%" stop-color="#051120" stop-opacity="1"></stop>
+                </radialGradient>
+              </defs>
+
+              <!-- Trilhas e ramificações laterais: ALIMENTOS (esquerda) <-> Centro -->
+              <g class="trilha-circuito" fill="none" stroke="#3FA9E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 110 112 L 110 155 L 185 155 L 185 215"></path>
+                <path d="M 155 112 L 155 175 L 204 175 L 204 222"></path>
+                <path d="M 72 138 L 72 192 L 172 192 L 172 235"></path>
+                <path d="M 48 118 L 48 242 L 138 242"></path>
+                <path d="M 48 172 L 96 172 L 122 214 L 154 214"></path>
+                <path d="M 92 242 L 118 268 L 146 268"></path>
+                <path d="M 62 315 L 112 315 L 142 296"></path>
+              </g>
+              <g class="pulso-energia" fill="none" stroke="#8CE8FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#uniao-glow)">
+                <path d="M 110 112 L 110 155 L 185 155 L 185 215"></path>
+                <path d="M 48 118 L 48 242 L 138 242"></path>
+                <path d="M 62 315 L 112 315 L 142 296"></path>
+              </g>
+
+              <!-- Trilhas e ramificações laterais: ELETROTÉCNICA (direita) <-> Centro -->
+              <g class="trilha-circuito" fill="none" stroke="#3FA9E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 350 112 L 350 155 L 275 155 L 275 215"></path>
+                <path d="M 305 112 L 305 175 L 256 175 L 256 222"></path>
+                <path d="M 388 138 L 388 192 L 288 192 L 288 235"></path>
+                <path d="M 412 118 L 412 242 L 322 242"></path>
+                <path d="M 412 172 L 364 172 L 338 214 L 306 214"></path>
+                <path d="M 368 242 L 342 268 L 314 268"></path>
+                <path d="M 398 315 L 348 315 L 318 296"></path>
+              </g>
+              <g class="pulso-energia-laranja" fill="none" stroke="#FF9B38" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" filter="url(#uniao-glow)">
+                <path d="M 350 112 L 350 155 L 275 155 L 275 215"></path>
+                <path d="M 412 118 L 412 242 L 322 242"></path>
+                <path d="M 398 315 L 348 315 L 318 296"></path>
+              </g>
+
+              <!-- Nós de circuito nas pontas das ramificações laterais -->
+              <g fill="#071526" stroke="#63DCFF" stroke-width="1.5">
+                <circle cx="48" cy="118" r="3.2"></circle>
+                <circle cx="62" cy="315" r="3.2"></circle>
+                <circle cx="146" cy="268" r="3"></circle>
+                <circle cx="412" cy="118" r="3.2" stroke="#FF9B38"></circle>
+                <circle cx="398" cy="315" r="3.2" stroke="#FF9B38"></circle>
+                <circle cx="314" cy="268" r="3"></circle>
+              </g>
+
+              <!-- Ícones esquemáticos: ALIMENTOS (esquerda superior) -->
+              <g transform="translate(36, 22)" fill="none" stroke="#63DCFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 12 46 H 58 M 20 46 V 34 H 46 V 46 M 38 14 H 52 V 34 M 22 14 H 40 C 44 14 46 18 46 22 H 26"></path>
+                <circle cx="34" cy="26" r="4"></circle>
+                <path d="M 78 48 C 78 32 86 20 96 12"></path>
+                <ellipse cx="82" cy="36" rx="4" ry="7" transform="rotate(-25 82 36)"></ellipse>
+                <ellipse cx="88" cy="26" rx="4" ry="7" transform="rotate(-25 88 26)"></ellipse>
+                <ellipse cx="94" cy="17" rx="4" ry="7" transform="rotate(-25 94 17)"></ellipse>
+                <rect x="16" y="64" width="38" height="16" rx="3"></rect>
+                <circle cx="24" cy="86" r="4"></circle>
+                <circle cx="46" cy="86" r="4"></circle>
+                <line x1="20" y1="90" x2="50" y2="90"></line>
+                <rect x="68" y="66" width="28" height="22" rx="2"></rect>
+                <line x1="74" y1="73" x2="90" y2="73"></line>
+                <line x1="74" y1="79" x2="86" y2="79"></line>
+              </g>
+              <text x="115" y="126" text-anchor="middle" fill="#E6F4FF" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">ALIMENTOS</text>
+              <text x="115" y="139" text-anchor="middle" fill="#7CC6EC" font-family="monospace" font-size="9">(DEMANDANTE)</text>
+
+              <!-- Ícones esquemáticos: ELETROTÉCNICA (direita superior) -->
+              <g transform="translate(274, 22)" fill="none" stroke="#63DCFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="14" width="44" height="36" rx="3"></rect>
+                <polyline points="37,22 31,32 38,32 32,42" stroke="#FF9B38" stroke-width="1.8"></polyline>
+                <line x1="22" y1="50" x2="22" y2="58"></line>
+                <line x1="36" y1="50" x2="36" y2="58"></line>
+                <line x1="50" y1="50" x2="50" y2="58"></line>
+                <rect x="76" y="16" width="34" height="34" rx="4"></rect>
+                <circle cx="93" cy="33" r="7"></circle>
+                <line x1="83" y1="10" x2="83" y2="16"></line>
+                <line x1="93" y1="10" x2="93" y2="16"></line>
+                <line x1="103" y1="10" x2="103" y2="16"></line>
+                <rect x="74" y="60" width="46" height="30" rx="2"></rect>
+                <polyline points="82,82 82,68 96,68 96,76 112,76"></polyline>
+                <rect x="98" y="66" width="8" height="8" stroke="#FF9B38"></rect>
+              </g>
+              <text x="345" y="126" text-anchor="middle" fill="#E6F4FF" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">ELETROTÉCNICA</text>
+              <text x="345" y="139" text-anchor="middle" fill="#FF9B38" font-family="monospace" font-size="9">(SOLUCIONADORA)</text>
+
+              <!-- Engrenagens ao redor do Hub Central -->
+              <g class="engrenagem-horaria" style="transform-origin: 230px 285px;" fill="none" stroke="#4998D1" stroke-width="1.6">
+                <circle cx="230" cy="285" r="82" stroke-dasharray="10 8"></circle>
+                <circle cx="230" cy="285" r="72"></circle>
+              </g>
+              <g class="engrenagem-antihoraria" style="transform-origin: 230px 285px;" fill="none" stroke="#63DCFF" stroke-width="1.4" opacity="0.65">
+                <circle cx="230" cy="285" r="92" stroke-dasharray="5 12"></circle>
+              </g>
+
+              <!-- Círculo Base do Emblema Central -->
+              <circle cx="230" cy="285" r="56" fill="url(#hub-radial)" stroke="#63DCFF" stroke-width="2.5" filter="url(#uniao-glow)"></circle>
+
+              <!-- Trilhas inferiores + ramificações laterais até a base -->
+              <g class="trilha-circuito" fill="none" stroke="#3FA9E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 230 341 L 230 392"></path>
+                <path d="M 192 332 L 145 380 L 145 456 L 166 456"></path>
+                <path d="M 268 332 L 315 380 L 315 456 L 294 456"></path>
+                <path d="M 86 355 L 86 442 L 128 442"></path>
+                <path d="M 374 355 L 374 442 L 332 442"></path>
+              </g>
+              <g class="pulso-energia" fill="none" stroke="#8CE8FF" stroke-width="2.1" stroke-linecap="round" filter="url(#uniao-glow)">
+                <path d="M 230 341 L 230 392"></path>
+                <path d="M 86 355 L 86 442 L 128 442"></path>
+                <path d="M 374 355 L 374 442 L 332 442"></path>
+              </g>
+
+              <!-- Engrenagem inferior pequena + Sinergia Técnica -->
+              <g class="engrenagem-horaria" style="transform-origin: 230px 408px;" fill="none" stroke="#63DCFF" stroke-width="1.7">
+                <circle cx="230" cy="408" r="14" stroke-dasharray="4 3"></circle>
+                <circle cx="230" cy="408" r="7"></circle>
+              </g>
+              <text x="304" y="394" text-anchor="middle" fill="#DDF2FF" font-family="monospace" font-size="10" font-weight="700">SINERGIA</text>
+              <text x="304" y="406" text-anchor="middle" fill="#63DCFF" font-family="monospace" font-size="10" font-weight="700">TÉCNICA</text>
+
+              <!-- Aperto de mãos estilizado (União / Cooperação) -->
+              <g transform="translate(186, 424)" fill="none" stroke="#63DCFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 6 24 L 22 14 L 38 22 L 52 12 L 74 22"></path>
+                <path d="M 16 32 L 34 24 L 48 32 L 66 24"></path>
+                <path d="M 26 28 L 36 36 L 46 28" stroke="#FF9B38"></path>
+              </g>
+
+              <!-- Rodapé técnico interno do diagrama -->
+              <text x="230" y="476" text-anchor="middle" fill="#F0F8FF" font-family="monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">DEMANDA + SOLUÇÃO</text>
+              <text x="230" y="492" text-anchor="middle" fill="#8BC4E6" font-family="monospace" font-size="9.5">Diagnóstico → Levantamento → Projeto CAD</text>
+
+              <rect x="155" y="503" width="150" height="22" rx="5" fill="#0B223B" stroke="#63DCFF" stroke-width="1.3"></rect>
+              <text x="230" y="518" text-anchor="middle" fill="#63DCFF" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SINERGIA TÉCNICA</text>
+
+              <text x="230" y="542" text-anchor="middle" fill="#A9BFD4" font-family="monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">PROJETO INTEGRADO · SENAI BARBACENA</text>
+            </svg>
+
+            <!-- Emblema Escuderia Full Tech sobreposto ao centro do diagrama -->
+            <div class="integracao-logo-ring integracao-hub-logo rounded-full border border-dark-primary/70 bg-[#071526]/95 flex items-center justify-center p-2.5 shadow-xl">
+              <img src="../assets/img/logo.png" alt="Escuderia Full Tech" class="w-full h-full object-contain">
+            </div>
+          </div>
+        </aside>
+
+        <!-- Coluna Direita: Área Solucionadora -->
+        <article class="integracao-card integracao-card-dir rounded-xl p-4 flex flex-col gap-3 min-w-0">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-dark-secondary uppercase font-semibold tracking-wider">Área Solucionadora</span>
+              <span class="font-mono text-xs text-dark-secondary uppercase font-semibold">Eletrotécnica</span>
+            </div>
+
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Técnico em Eletrotécnica</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
               Desenvolveu o levantamento técnico, o quadro de cargas e a representação do projeto em software CAD a partir das necessidades reais levantadas com os estudantes de Alimentos.
             </p>
           </div>
 
-          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4">
-            <span class="block font-mono uppercase tracking-wider text-dark-secondary font-semibold integ-box-label">Aprendizado na Prática</span>
-            <p class="font-body text-dark-on-surface mt-1 leading-snug integ-box-text">
-              Elaboração de solução técnica baseada em requisitos reais de operação e segurança.
-            </p>
+          <div class="integracao-photo-box rounded-xl overflow-hidden border border-dark-outline-variant bg-[#071526]">
+            <img id="foto-solucionadora" src="../assets/img/integracao/eletrotecnica-painel.jpg" alt="Equipe do curso Técnico em Eletrotécnica em painel e projeto CAD" class="integracao-photo">
           </div>
-        </article>
-      </section>
 
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-3.5 min-w-0">
-        <article data-step-card="0" class="step-card is-highlighted bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-4 lg:p-5 transition-colors min-w-0">
-          <span class="font-mono font-semibold text-dark-primary integ-step-title">01 · DIAGNÓSTICO DO AMBIENTE</span>
-          <p class="font-body text-dark-on-surface-variant mt-1 leading-relaxed integ-step-desc">Visita técnica conjunta ao laboratório e discussão das rotinas de produção.</p>
-        </article>
-
-        <article data-step-card="1" class="step-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-4 lg:p-5 transition-colors min-w-0">
-          <span class="font-mono font-semibold text-dark-primary integ-step-title">02 · LEVANTAMENTO &amp; QUADRO DE CARGAS</span>
-          <p class="font-body text-dark-on-surface-variant mt-1 leading-relaxed integ-step-desc">Identificação dos equipamentos e dimensionamento elétrico documentado na Entrega 05.</p>
-        </article>
-
-        <article data-step-card="2" class="step-card bg-dark-surface-container/95 border border-dark-outline-variant rounded-xl p-4 lg:p-5 transition-colors min-w-0">
-          <span class="font-mono font-semibold text-dark-primary integ-step-title">03 · PROJETO CAD (ENTREGA TÉCNICA)</span>
-          <p class="font-body text-dark-on-surface-variant mt-1 leading-relaxed integ-step-desc">Representação em software CAD pronta para análise e validação da banca.</p>
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="block font-mono text-[11px] text-dark-primary uppercase font-semibold">Aprendizado na Prática</span>
+              <p class="font-body text-label-sm text-dark-on-surface-variant">
+                Elaboração de solução técnica baseada em requisitos reais de operação e segurança.
+              </p>
+            </div>
+            <div class="integracao-mini-photo rounded-lg overflow-hidden border border-dark-outline-variant shrink-0">
+              <img id="foto-aprendizado" src="../assets/img/integracao/aprendizado-pratica.jpg" alt="Aprendizado na prática" class="integracao-photo">
+            </div>
+          </div>
         </article>
       </section>
     </main>
 
+    <!-- Rodapé -->
     <footer class="relative z-30 w-full px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 border-t border-dark-outline-variant bg-dark-surface-container-low/95">
-      <span class="font-label text-label-sm text-dark-on-surface-variant">03 · Integração — Escola Técnica Integradora</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant">03 · Integração — Escola Técnica Integradora (SENAI Barbacena)</span>
       <span class="font-label text-label-sm text-dark-on-surface-variant">Esc para voltar ao disco · F para tela cheia</span>
     </footer>
   </div>

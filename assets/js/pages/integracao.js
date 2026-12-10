@@ -1,9 +1,9 @@
 (function () {
   var BG_PILLARS = [
-    { title: 'Integração', index: '01', centerAngle: -90 },
-    { title: 'Planejamento', index: '02', centerAngle: -18 },
-    { title: 'Inovação', index: '03', centerAngle: 54 },
-    { title: 'Colaboração', index: '04', centerAngle: 126 },
+    { title: 'Colaboração', index: '01', centerAngle: -90 },
+    { title: 'Inovação', index: '02', centerAngle: -18 },
+    { title: 'Integração', index: '03', centerAngle: 54 },
+    { title: 'Planejamento', index: '04', centerAngle: 126 },
     { title: 'Resultados', index: '05', centerAngle: 198 }
   ];
 
@@ -39,33 +39,47 @@
     });
   }
 
-  drawBackdropDisc();
+  function attachImageFallback(img, fallbackText, subText) {
+    if (!img) return;
+    img.addEventListener('error', function () {
+      img.style.display = 'none';
+      var box = img.parentElement;
+      if (!box || box.querySelector('.integracao-img-placeholder')) return;
 
-  var tabs = document.querySelectorAll('.pilot-tab');
-  var stepCards = document.querySelectorAll('[data-step-card]');
-
-  function setPilotStep(stepIndex) {
-    var idx = Number(stepIndex) || 0;
-    tabs.forEach(function (tab) {
-      var isSelected = Number(tab.getAttribute('data-pilot-step')) === idx;
-      tab.classList.toggle('is-active', isSelected);
-      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-    });
-
-    stepCards.forEach(function (card) {
-      card.classList.toggle('is-highlighted', Number(card.getAttribute('data-step-card')) === idx);
+      var ph = document.createElement('div');
+      ph.className = 'integracao-img-placeholder integracao-photo-fallback';
+      ph.style.display = 'flex';
+      ph.innerHTML =
+        '<span>' + fallbackText + '</span>' +
+        (subText ? '<small>' + subText + '</small>' : '');
+      box.appendChild(ph);
     });
   }
 
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () { setPilotStep(tab.getAttribute('data-pilot-step')); });
-  });
-
-  stepCards.forEach(function (card) {
-    card.addEventListener('click', function () { setPilotStep(card.getAttribute('data-step-card')); });
-  });
+  function initImageFallbacks() {
+    attachImageFallback(
+      document.getElementById('foto-demandante'),
+      'Foto: Técnico em Alimentos',
+      'assets/img/integracao/alimentos-laboratorio.jpg'
+    );
+    attachImageFallback(
+      document.getElementById('foto-solucionadora'),
+      'Foto: Técnico em Eletrotécnica',
+      'assets/img/integracao/eletrotecnica-painel.jpg'
+    );
+    attachImageFallback(
+      document.getElementById('foto-aprendizado'),
+      'Foto',
+      ''
+    );
+  }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') window.location.href = '../index.html';
+    if (e.key === 'Escape') {
+      window.location.href = '../index.html';
+    }
   });
+
+  drawBackdropDisc();
+  initImageFallbacks();
 })();
