@@ -148,10 +148,45 @@
   (function () {
     var VIDEO_SRC = 'assets/video/video_1.mp4';
     var SIMBOLO_SELECTOR = '#center-logo-btn, [data-symbol], .simbolo-item, .symbol-card';
+    var AUDIO_GAIN = 1.8; // Aumenta o volume além de 100% (ex.: 1.5 a 2.2)
 
     var modal = null;
     var videoEl = null;
     var msgEl = null;
+
+    var audioCtx = null;
+    var gainNode = null;
+    var mediaSource = null;
+
+    function configurarAmplificacaoAudio() {
+      if (!videoEl) return;
+      videoEl.volume = 1;
+
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioCtx();
+        }
+        if (!mediaSource) {
+          mediaSource = audioCtx.createMediaElementSource(videoEl);
+        }
+        if (!gainNode) {
+          gainNode = audioCtx.createGain();
+          mediaSource.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+        }
+
+        gainNode.gain.setValueAtTime(AUDIO_GAIN, audioCtx.currentTime);
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (err) {
+        videoEl.volume = 1;
+      }
+    }
 
     function criarModal() {
       if (modal) return modal;
@@ -189,6 +224,7 @@
 
       videoEl.addEventListener('playing', function () {
         if (msgEl) msgEl.style.display = 'none';
+        configurarAmplificacaoAudio();
       });
 
       document.getElementById('fechar-video-simbolo').addEventListener('click', fecharModal);
@@ -209,6 +245,7 @@
       videoEl.src = destino;
       videoEl.load();
       m.style.display = 'flex';
+      configurarAmplificacaoAudio();
 
       var promessa = videoEl.play();
       if (promessa && typeof promessa.catch === 'function') {
@@ -230,6 +267,12 @@
         videoEl.pause();
         videoEl.removeAttribute('src');
         videoEl.load();
+      }
+      if (gainNode && audioCtx) {
+        gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+      }
+      if (audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend().catch(function () {});
       }
       modal.style.display = 'none';
     }
