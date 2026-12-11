@@ -30,6 +30,12 @@
     bankAngle: 0
   };
 
+  var SHIPS_STORAGE_KEY = 'escuderia_bg_ships_enabled';
+  var shipsEnabled = true;
+  try {
+    shipsEnabled = localStorage.getItem(SHIPS_STORAGE_KEY) !== '0';
+  } catch (e) {}
+
   var pointerNorm = { x: 0, y: 0 };
   var pointerSmooth = { x: 0, y: 0 };
 
@@ -409,8 +415,9 @@
   function updateBackgroundShip(state, group, engines, otherState, now, scaleMin, scaleRange) {
     if (!group) return;
 
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!shipsEnabled || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       group.visible = false;
+      state.active = false;
       return;
     }
 
@@ -719,6 +726,66 @@
     }));
   }
 
+  function updateShipsButtonUI() {
+    var btn = document.getElementById('btn-toggle-ships');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(shipsEnabled));
+    btn.classList.toggle('border-dark-primary', shipsEnabled);
+    btn.classList.toggle('text-dark-primary', shipsEnabled);
+    btn.classList.toggle('border-dark-outline-variant', !shipsEnabled);
+    btn.classList.toggle('text-dark-on-surface', !shipsEnabled);
+    btn.classList.toggle('opacity-60', !shipsEnabled);
+    btn.title = shipsEnabled ? 'Desativar naves ao fundo (N)' : 'Ativar naves ao fundo (N)';
+  }
+
+  function setShipsEnabled(enabled) {
+    shipsEnabled = !!enabled;
+    try {
+      localStorage.setItem(SHIPS_STORAGE_KEY, shipsEnabled ? '1' : '0');
+    } catch (e) {}
+
+    if (!shipsEnabled) {
+      destroyerState.active = false;
+      enterpriseState.active = false;
+      if (destroyerGroup) destroyerGroup.visible = false;
+      if (enterpriseGroup) enterpriseGroup.visible = false;
+    } else {
+      var now = performance.now();
+      scheduleNextDestroyerPass(now, true);
+      scheduleNextEnterprisePass(now, true);
+    }
+
+    updateShipsButtonUI();
+  }
+
+  function toggleBackgroundShips() {
+    setShipsEnabled(!shipsEnabled);
+  }
+
+  function bindShipsToggleButton() {
+    updateShipsButtonUI();
+    var btn = document.getElementById('btn-toggle-ships');
+    if (btn) {
+      btn.addEventListener('click', toggleBackgroundShips);
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'n' || e.key === 'N') {
+      var tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea') {
+        toggleBackgroundShips();
+      }
+    }
+  });
+
+  window.BackgroundShips = {
+    isEnabled: function () { return shipsEnabled; },
+    enable: function () { setShipsEnabled(true); },
+    disable: function () { setShipsEnabled(false); },
+    toggle: toggleBackgroundShips
+  };
+
   function bindFullscreenButton() {
     var btn = document.getElementById('btn-fullscreen');
     if (!btn) return;
@@ -745,6 +812,7 @@
     initStarfieldThree();
     applyViewportGuard();
     bindFullscreenButton();
+    bindShipsToggleButton();
   });
 
   var resizeTimer = null;

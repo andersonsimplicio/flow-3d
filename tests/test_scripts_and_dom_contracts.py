@@ -89,6 +89,23 @@ class TestScriptsAndDomContracts(unittest.TestCase):
         self.assertIsNotNone(thruster_block)
         self.assertEqual(len(re.findall(r"glow:\s*[\d.]+", thruster_block.group(1))), 5)
 
+    def test_botao_desativar_naves_fica_ao_lado_da_musica_e_controla_global_js(self) -> None:
+        # Arrange
+        index_parsed = parse_html_file(PROJECT_ROOT / "index.html")
+        js_source = (PROJECT_ROOT / "assets" / "js" / "global.js").read_text(encoding="utf-8")
+
+        # Act
+        button_ids = [btn["attrs"].get("id") for btn in index_parsed.buttons]
+        audio_idx = button_ids.index("btn-ambient-audio")
+        ships_idx = button_ids.index("btn-toggle-ships")
+
+        # Assert — imediatamente ao lado do botão de música
+        self.assertEqual(ships_idx, audio_idx + 1)
+        self.assertIn("btn-toggle-ships", js_source)
+        self.assertIn("SHIPS_STORAGE_KEY", js_source)
+        self.assertIn("window.BackgroundShips", js_source)
+        self.assertIn("bindShipsToggleButton()", js_source)
+
     def test_prezi_hub_rotas_e_pilares_sao_validos_e_cobrem_360_graus(self) -> None:
         # Arrange
         index_path = PROJECT_ROOT / "index.html"
