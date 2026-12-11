@@ -55,7 +55,7 @@
     integracaoGrupos: {
       categorias: ['Baixa Integração\n(Notas 1 e 2)', 'Neutra\n(Nota 3)', 'Alta Integração\n(Notas 4 e 5)'],
       antes: [21.2, 31.9, 46.9],
-      depois: [12.7, 18.2, 69.1]
+      depois: [12.7, 20.0, 67.3]
     },
     habilidades: [
       { name: 'Trabalho em Equipe', pct: 81.8 },
@@ -64,12 +64,12 @@
       { name: 'Gestão de Conflitos', pct: 32.7 },
       { name: 'Negociação e Liderança', pct: 23.6 }
     ],
-    desafiosSlices: [
-      { name: 'Sem grandes dificuldades', value: 36.4, color: '#2DD4BF' },
-      { name: 'Comunicação e alinhamento', value: 32.7, color: '#63DCFF' },
-      { name: 'Prazos e horários', value: 18.2, color: '#FF8A1C' },
-      { name: 'Clareza na Ordem de Serviço', value: 9.1, color: '#FBBF24' },
-      { name: 'Falta de insumos / peças', value: 3.6, color: '#F43F5E' }
+    melhoriasSlices: [
+      { name: 'Pequenos ajustes melhoram', value: 52.7, color: '#63DCFF' },
+      { name: 'Não tenho opinião formada', value: 18.2, color: '#A855F7' },
+      { name: 'Sem melhorias significativas', value: 14.5, color: '#2DD4BF' },
+      { name: 'Melhorias importantes', value: 12.7, color: '#FF8A1C' },
+      { name: 'Mais tempo para fazer', value: 1.8, color: '#F43F5E' }
     ]
   };
 
@@ -80,10 +80,10 @@
 
   function initCharts() {
     if (typeof echarts === 'undefined') return;
-    var el1 = document.getElementById('chart-satisfacao-pizza');
-    var el2 = document.getElementById('chart-integracao-barras');
-    var el3 = document.getElementById('chart-habilidades-barras');
-    var el4 = document.getElementById('chart-desafios-pizza');
+    var el1 = document.getElementById('chart-integracao-barras');
+    var el2 = document.getElementById('chart-habilidades-barras');
+    var el3 = document.getElementById('chart-satisfacao-pizza');
+    var el4 = document.getElementById('chart-melhorias-pizza');
 
     if (el1) charts.c1 = echarts.init(el1, null, { renderer: 'canvas' });
     if (el2) charts.c2 = echarts.init(el2, null, { renderer: 'canvas' });
@@ -171,21 +171,21 @@
       };
     }).sort(function (a, b) { return b.pct - a.pct; });
 
-    var desafioCategorias = [
-      { label: 'Sem grandes dificuldades', match: 'Não tivemos grandes dificuldades', color: '#2DD4BF' },
-      { label: 'Comunicação e alinhamento', match: 'Comunicação e alinhamento', color: '#63DCFF' },
-      { label: 'Prazos e horários', match: 'Cumprimento de prazos', color: '#FF8A1C' },
-      { label: 'Clareza na Ordem de Serviço', match: 'Falta de clareza', color: '#FBBF24' },
-      { label: 'Falta de insumos / peças', match: 'Falta de insumos', color: '#F43F5E' }
+    var melhoriaCategorias = [
+      { label: 'Pequenos ajustes melhoram', match: 'Pequenos ajustes', color: '#63DCFF' },
+      { label: 'Não tenho opinião formada', match: 'Não tenho opinião formada', color: '#A855F7' },
+      { label: 'Sem melhorias significativas', match: 'Não há necessidade de melhorias', color: '#2DD4BF' },
+      { label: 'Melhorias importantes', match: 'melhorias importantes', color: '#FF8A1C' },
+      { label: 'Mais tempo para fazer', match: 'Mais tempo', color: '#F43F5E' }
     ];
 
-    var desafiosSlices = desafioCategorias.map(function (dc) {
+    var melhoriasSlices = melhoriaCategorias.map(function (mc) {
       return {
-        name: dc.label,
+        name: mc.label,
         value: pctCol(f2, function (r) {
-          return String(r.maior_gargalo_desafio || '').indexOf(dc.match) !== -1;
+          return String(r.necessidade_melhorias || '').indexOf(mc.match) !== -1;
         }),
-        color: dc.color
+        color: mc.color
       };
     }).filter(function (item) { return item.value > 0; });
 
@@ -205,7 +205,7 @@
         depois: [intBaixaDepois, intNeutraDepois, intAltaDepois]
       },
       habilidades: habilidades,
-      desafiosSlices: desafiosSlices
+      melhoriasSlices: melhoriasSlices
     };
   }
 
@@ -405,8 +405,8 @@
     };
   }
 
-  // Gráfico 4: Pizza Animada — Principais Desafios Relatados
-  function makeDesafiosPieOption(d, isSpotlight) {
+  // Gráfico 4: Pizza Animada — Necessidades de Melhoria
+  function makeMelhoriasPieOption(d, isSpotlight) {
     return {
       backgroundColor: 'transparent',
       animation: true,
@@ -418,7 +418,7 @@
         backgroundColor: '#0F2239',
         borderColor: '#63DCFF',
         textStyle: { color: '#EDF7FF', fontSize: 12 },
-        formatter: '<strong>{b}</strong><br/>Relatado por: <strong>{c}%</strong>'
+        formatter: '<strong>{b}</strong><br/>Participantes: <strong>{c}%</strong>'
       },
       legend: {
         orient: 'vertical',
@@ -430,7 +430,7 @@
       },
       series: [
         {
-          name: 'Desafios',
+          name: 'Necessidades de Melhoria',
           type: 'pie',
           radius: isSpotlight ? '72%' : '68%',
           center: isSpotlight ? ['33%', '50%'] : ['28%', '50%'],
@@ -444,14 +444,14 @@
             color: '#EDF7FF',
             fontWeight: 'bold',
             fontSize: isSpotlight ? 12.5 : 10.5,
-            formatter: function (p) { return p.value >= 8 ? p.value + '%' : ''; }
+            formatter: function (p) { return p.value >= 5 ? p.value + '%' : ''; }
           },
           labelLine: {
             length: isSpotlight ? 12 : 7,
             length2: isSpotlight ? 10 : 6,
             lineStyle: { color: '#A9BFD4' }
           },
-          data: d.desafiosSlices.map(function (s) {
+          data: d.melhoriasSlices.map(function (s) {
             return {
               name: s.name,
               value: s.value,
@@ -477,15 +477,15 @@
     if (kpiSat) kpiSat.textContent = d.satisfacaoPct.toFixed(1).replace('.', ',') + '%';
     if (kpiSatSub) kpiSatSub.textContent = 'Avaliaram a experiência com nota 4 ou 5 (Média ' + d.satisfacaoMedia.toFixed(2).replace('.', ',') + ')';
 
-    currentOptions.c1 = makeSatisfacaoPieOption(d, false);
-    currentOptions.c2 = makeIntegracaoBarsOption(d, false);
-    currentOptions.c3 = makeHabilidadesBarsOption(d, false);
-    currentOptions.c4 = makeDesafiosPieOption(d, false);
+    currentOptions.c1 = makeIntegracaoBarsOption(d, false);
+    currentOptions.c2 = makeHabilidadesBarsOption(d, false);
+    currentOptions.c3 = makeSatisfacaoPieOption(d, false);
+    currentOptions.c4 = makeMelhoriasPieOption(d, false);
 
-    spotlightOptions.c1 = makeSatisfacaoPieOption(d, true);
-    spotlightOptions.c2 = makeIntegracaoBarsOption(d, true);
-    spotlightOptions.c3 = makeHabilidadesBarsOption(d, true);
-    spotlightOptions.c4 = makeDesafiosPieOption(d, true);
+    spotlightOptions.c1 = makeIntegracaoBarsOption(d, true);
+    spotlightOptions.c2 = makeHabilidadesBarsOption(d, true);
+    spotlightOptions.c3 = makeSatisfacaoPieOption(d, true);
+    spotlightOptions.c4 = makeMelhoriasPieOption(d, true);
 
     Object.keys(charts).forEach(function (k) {
       if (charts[k] && currentOptions[k]) {
@@ -503,20 +503,20 @@
 
   var CHART_META = {
     c1: {
-      title: '1. Satisfação Geral com a Experiência',
-      subtitle: 'Percentual de alunos satisfeitos (notas 4 e 5), neutros (nota 3) e insatisfeitos (notas 1 e 2).'
-    },
-    c2: {
-      title: '2. Percepção de Integração: Antes vs. Depois',
+      title: '1. Percepção de Integração: Antes vs. Depois',
       subtitle: 'Evolução da percepção de integração entre os cursos do início ao fim do projeto.'
     },
-    c3: {
-      title: '3. Habilidades Desenvolvidas na Prática (%)',
+    c2: {
+      title: '2. Habilidades Desenvolvidas na Prática (%)',
       subtitle: 'Principais competências desenvolvidas pelos alunos durante as entregas entre turmas.'
     },
+    c3: {
+      title: '3. Satisfação Geral com a Experiência',
+      subtitle: 'Percentual de alunos satisfeitos (notas 4 e 5), neutros (nota 3) e insatisfeitos (notas 1 e 2).'
+    },
     c4: {
-      title: '4. Principais Desafios Relatados (%)',
-      subtitle: 'Proporção de alunos sem dificuldades versus os principais pontos de melhoria apontados.'
+      title: '4. Necessidades de Melhoria (%)',
+      subtitle: 'Avaliação dos alunos sobre a necessidade de ajustes nos próximos projetos integradores.'
     }
   };
 
@@ -616,7 +616,7 @@
   var badgeEl = document.getElementById('data-source-badge');
 
   if (typeof Papa !== 'undefined') {
-    Papa.parse('../assets/js/data/escola_integradora_dados_compilados.csv', {
+    Papa.parse('../data/escola_integradora_dados_compilados_final.csv', {
       download: true,
       header: true,
       skipEmptyLines: true,

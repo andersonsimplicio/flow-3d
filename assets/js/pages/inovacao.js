@@ -42,17 +42,17 @@
   drawBackdropDisc();
 
   var EVIDENCIAS = [
-    { id: 'fig-01', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 01A', title: 'Integração e Reconhecimento do Laboratório', desc: 'Alinhamento inicial entre as equipes de Alimentos e Eletrotécnica nas bancadas.', src: '../assets/img/inovacao/fig01_reconhecimento_1.jpeg' },
-    { id: 'fig-01', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 01B', title: 'Vistoria Conjunta do Ambiente Laboratorial', desc: 'Reconhecimento da distribuição espacial dos equipamentos e pontos de energia.', src: '../assets/img/inovacao/fig01_reconhecimento_2.jpeg' },
+    { id: 'fig-01a', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 01A', title: 'Integração e Reconhecimento do Laboratório', desc: 'Alinhamento inicial entre as equipes de Alimentos e Eletrotécnica nas bancadas.', src: '../assets/img/inovacao/fig01_reconhecimento_1.jpeg' },
+    { id: 'fig-01b', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 01B', title: 'Vistoria Conjunta do Ambiente Laboratorial', desc: 'Reconhecimento da distribuição espacial dos equipamentos e pontos de energia.', src: '../assets/img/inovacao/fig01_reconhecimento_2.jpeg' },
     { id: 'fig-02', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 02', title: 'Desenvolvimento dos Projetos em Laboratório CAD', desc: 'Transposição dos levantamentos e do quadro de cargas para plantas e diagramas no laboratório.', src: '../assets/img/inovacao/fig10_desenvolvimento_cad.jpeg' },
     { id: 'fig-03', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 03', title: 'Identificação e Contagem dos Equipamentos', desc: 'Leitura das placas de identificação e levantamento das potências nominais em campo.', src: '../assets/img/inovacao/fig03_identificacao_equip_1.png' },
-    { id: 'fig-04', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 04', title: 'Levantamento Técnico na Linha de Panificação', desc: 'Verificação dos equipamentos industriais e condições reais de operação.', src: '../assets/img/inovacao/fig04_identificacao_equip_2.jpeg' },
+    { id: 'fig-04', stage: 'DIAGNOSTICO', stageLabel: '01 · Diagnóstico em Campo', fig: 'Figura 04', title: 'Levantamento Técnico na Linha de Panificação', desc: 'Verificação dos equipamentos industriais e condições reais de operação.', src: '../assets/img/integracao/alimentos-laboratorio.jpg' },
     { id: 'fig-05', stage: 'CARGAS', stageLabel: '02 · Quadro de Cargas', fig: 'Figura 05', title: 'Técnica de Desenvolvimento do Quadro de Cargas', desc: 'Orientação técnica para cálculo de potências, correntes nominais e fatores de demanda.', src: '../assets/img/inovacao/fig05_tecnica_quadro_cargas.png' },
     { id: 'fig-06', stage: 'CARGAS', stageLabel: '02 · Quadro de Cargas', fig: 'Figura 06', title: 'Esboço do Quadro de Cargas em Sala', desc: 'Estruturação inicial dos circuitos, tensões (127/220V), fases e disjuntores.', src: '../assets/img/inovacao/fig06_esboco_quadro_cargas.png' },
     { id: 'tab-02', stage: 'CARGAS', stageLabel: '02 · Quadro de Cargas', fig: 'Tabela 02', title: 'Quadro de Cargas Elétricas Consolidado (98,22 kVA)', desc: 'Planilha técnica completa com 19 linhas de cargas, correntes nominais e disjuntores.', src: '../assets/img/inovacao/anexo01_quadro_cargas_hd.jpeg' },
     { id: 'fig-07', stage: 'NECESSIDADES', stageLabel: '03 · Necessidades & OS', fig: 'Figura 07', title: 'Levantamento de Necessidades — Área de Alimentos', desc: 'Equipe de Alimentos especificando rotinas produtivas e demandas dos equipamentos.', src: '../assets/img/inovacao/fig07_levantamento_alimentos_1.jpeg' },
-    { id: 'fig-08', stage: 'NECESSIDADES', stageLabel: '03 · Necessidades & OS', fig: 'Figura 08A', title: 'Discussão Funcional nas Bancadas Inox', desc: 'Mapeamento colaborativo dos pontos de tomada e fluxo operacional do laboratório.', src: '../assets/img/inovacao/fig08_levantamento_alimentos_2.png' },
-    { id: 'fig-08', stage: 'NECESSIDADES', stageLabel: '03 · Necessidades & OS', fig: 'Figura 08B', title: 'Validação das Demandas junto aos Equipamentos', desc: 'Conferência presencial de dimensões, posicionamento e requisitos de segurança.', src: '../assets/img/inovacao/fig08_levantamento_alimentos_3.png' },
+    { id: 'fig-08a', stage: 'NECESSIDADES', stageLabel: '03 · Necessidades & OS', fig: 'Figura 08A', title: 'Discussão Funcional nas Bancadas Inox', desc: 'Mapeamento colaborativo dos pontos de tomada e fluxo operacional do laboratório.', src: '../assets/img/inovacao/fig08_levantamento_alimentos_2.png' },
+    { id: 'fig-08b', stage: 'NECESSIDADES', stageLabel: '03 · Necessidades & OS', fig: 'Figura 08B', title: 'Validação das Demandas junto aos Equipamentos', desc: 'Conferência presencial de dimensões, posicionamento e requisitos de segurança.', src: '../assets/img/inovacao/fig08_levantamento_alimentos_3.png' },
     { id: 'fig-09', stage: 'NECESSIDADES', stageLabel: '03 · Necessidades & OS', fig: 'Figura 09', title: 'Ordem de Serviço (OS) — Formalização Técnica', desc: 'Documento de requisitos com verificações de NR-10, NR-12, NR-17, NR-23, NR-24 e NR-6.', src: '../assets/img/inovacao/anexo02_ordem_servico_hd.png' }
   ];
 
@@ -155,7 +155,7 @@
                 '<img src="../assets/img/logo.png" alt="Escuderia Full Tech" class="w-full h-full object-contain">' +
               '</div>' +
               '<div class="space-y-1">' +
-                '<span class="block font-headline text-base md:text-lg font-bold text-dark-on-surface tracking-wide">ESCUDEIRA FULL TECH</span>' +
+                '<span class="block font-headline text-base md:text-lg font-bold text-dark-on-surface tracking-wide">ESCUDERIA FULL TECH</span>' +
                 '<span class="block font-mono text-xs uppercase tracking-widest text-dark-secondary">' + item.stageLabel + '</span>' +
               '</div>' +
             '</div>' +

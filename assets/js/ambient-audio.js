@@ -1,5 +1,7 @@
 (function () {
-  var AUDIO_SRC = '../assets/audio/choral-chambers.mp3';
+  var AUDIO_SRC = (typeof window !== 'undefined' && window.location && window.location.pathname.indexOf('/pages/') !== -1)
+    ? '../assets/audio/choral-chambers.mp3'
+    : 'assets/audio/choral-chambers.mp3';
   var TARGET_VOLUME = 0.35; // Volume um pouco mais alto para TV touch (ajuste entre 0.25 e 0.5)
 
   var audioEl = null;

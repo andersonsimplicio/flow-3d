@@ -198,7 +198,6 @@ var PILLARS = [
   var detailCards = document.getElementById('detail-cards');
   var detailBackBtn = document.getElementById('detail-back-btn');
   var centerLogoBtn = document.getElementById('center-logo-btn');
-  var dockNav = document.getElementById('dock-nav');
   var footerHint = document.getElementById('footer-hint');
   var bgAura = document.getElementById('bg-aura');
   var disc3dRig = document.getElementById('disc-3d-rig');
@@ -239,15 +238,14 @@ var PILLARS = [
 
     // Caso contrário, exibe os cards internos
     if (bgAura) bgAura.style.background = 'radial-gradient(circle at 65% 32%, ' + pillar.accent + '33, transparent 58%)';
-    breadcrumbCurrent.textContent = pillar.index + ' · ' + pillar.title;
-    btnResetHub.classList.remove('hidden');
-    btnResetHub.classList.add('inline-flex');
-    dockNav.classList.add('hidden');
-    footerHint.textContent = 'Volte ao disco para ir para outras etapas · Tecla Esc';
+    if (breadcrumbCurrent) breadcrumbCurrent.textContent = pillar.index + ' · ' + pillar.title;
+    setClass(btnResetHub, 'remove', 'hidden');
+    setClass(btnResetHub, 'add', 'inline-flex');
+    if (footerHint) footerHint.textContent = 'Volte ao disco para ir para outras etapas · Tecla Esc';
 
-    detailIndex.textContent = pillar.index;
-    detailTitle.textContent = pillar.title;
-    detailLead.textContent = pillar.lead;
+    if (detailIndex) detailIndex.textContent = pillar.index;
+    if (detailTitle) detailTitle.textContent = pillar.title;
+    if (detailLead) detailLead.textContent = pillar.lead;
 
     if (detailSummary) {
       detailSummary.classList.remove('animate-summary-in');
@@ -255,55 +253,54 @@ var PILLARS = [
       detailSummary.classList.add('animate-summary-in');
     }
 
-    detailCards.innerHTML = '';
-    pillar.cards.forEach(function (card, idx) {
-      var article = document.createElement('article');
-      article.className = 'animate-card-in bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full transition-colors duration-state-change hover:border-dark-outline';
-      article.style.animationDelay = (idx * 85) + 'ms';
-      article.innerHTML =
-        '<header class="flex flex-col gap-gutter-xs">' +
-          '<span class="font-label text-label-sm text-dark-primary uppercase tracking-wider">' + card.subtitle + '</span>' +
-          '<h2 class="font-headline text-title-lg text-dark-on-surface">' + card.title + '</h2>' +
-        '</header>' +
-        '<p class="font-body text-body-md text-dark-on-surface-variant text-pretty">' + card.body + '</p>';
-      detailCards.appendChild(article);
-    });
-
-    detailStage.classList.remove('hidden');
-  }
-
-function setClass(el, action, className) {
-  if (!el || !el.classList || !className) return;
-  if (action === 'add') el.classList.add(className);
-  else if (action === 'remove') el.classList.remove(className);
-  else if (action === 'toggle') el.classList.toggle(className);
-}
-
-function resetToHub() {
-  try {
-    var hubOverlay = document.getElementById('prezi-hub-overlay') || document.querySelector('[data-prezi-hub]');
-    var activeStage = document.querySelector('.prezi-stage.is-active, .prezi-slide.is-active, [data-stage].is-active');
-    var allStages = document.querySelectorAll('.prezi-stage, .prezi-slide, [data-stage]');
-    var backBtn = document.getElementById('btn-back-to-hub') || document.querySelector('[data-action="reset-hub"]');
-
-    setClass(hubOverlay, 'remove', 'hidden');
-    setClass(hubOverlay, 'remove', 'is-hidden');
-    setClass(hubOverlay, 'add', 'is-active');
-
-    setClass(activeStage, 'remove', 'is-active');
-    setClass(activeStage, 'add', 'hidden');
-
-    if (allStages && allStages.length) {
-      Array.prototype.forEach.call(allStages, function (stage) {
-        setClass(stage, 'remove', 'is-active');
+    if (detailCards) {
+      detailCards.innerHTML = '';
+      pillar.cards.forEach(function (card, idx) {
+        var article = document.createElement('article');
+        article.className = 'animate-card-in bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full transition-colors duration-state-change hover:border-dark-outline';
+        article.style.animationDelay = (idx * 85) + 'ms';
+        article.innerHTML =
+          '<header class="flex flex-col gap-gutter-xs">' +
+            '<span class="font-label text-label-sm text-dark-primary uppercase tracking-wider">' + card.subtitle + '</span>' +
+            '<h2 class="font-headline text-title-lg text-dark-on-surface">' + card.title + '</h2>' +
+          '</header>' +
+          '<p class="font-body text-body-md text-dark-on-surface-variant text-pretty">' + card.body + '</p>';
+        detailCards.appendChild(article);
       });
     }
 
-    setClass(backBtn, 'remove', 'is-active');
-  } catch (err) {
-    console.warn('Aviso ao regressar ao hub:', err);
+    setClass(detailStage, 'remove', 'hidden');
   }
-}
+
+  function setClass(el, action, className) {
+    if (!el || !el.classList || !className) return;
+    if (action === 'add') el.classList.add(className);
+    else if (action === 'remove') el.classList.remove(className);
+    else if (action === 'toggle') el.classList.toggle(className);
+  }
+
+  function resetToHub(clickX, clickY) {
+    try {
+      if (activePillarId && window.triggerGlobalFx) {
+        window.triggerGlobalFx(clickX, clickY, '#63DCFF', false);
+      }
+      activePillarId = null;
+      if (preziWorld) {
+        preziWorld.style.transform = 'perspective(1200px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)';
+        preziWorld.style.opacity = '1';
+      }
+      if (bgAura) {
+        bgAura.style.background = 'radial-gradient(circle at 50% 22%, rgba(47, 192, 255, 0.16), transparent 52%)';
+      }
+      setClass(detailStage, 'add', 'hidden');
+      if (breadcrumbCurrent) breadcrumbCurrent.textContent = 'Disco Central';
+      setClass(btnResetHub, 'add', 'hidden');
+      setClass(btnResetHub, 'remove', 'inline-flex');
+      if (footerHint) footerHint.textContent = 'Clique em um setor do disco · Teclas 1–5';
+    } catch (err) {
+      console.warn('Aviso ao regressar ao hub:', err);
+    }
+  }
 
   document.querySelectorAll('.pillar-pill').forEach(function (pill) {
     pill.addEventListener('click', function (e) {
